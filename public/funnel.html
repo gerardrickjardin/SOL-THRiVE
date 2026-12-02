@@ -414,7 +414,7 @@ main.funnel-main{max-width:1240px;margin:auto;padding:32px 28px 80px;width:100%}
     }
   ];
   function normalizeCouponKey(raw){
-    return String(raw||'').trim().toLowerCase().replace(/[\s_-]+/g,'');
+    return String(raw||'').trim().toLowerCase().replace(/[^a-z0-9]/g,'');
   }
   function resolveCoupon(raw){
     const key=normalizeCouponKey(raw);
@@ -457,7 +457,7 @@ main.funnel-main{max-width:1240px;margin:auto;padding:32px 28px 80px;width:100%}
         statusEl.innerHTML=`✓ Coupon "${coupon.code}" applied (${coupon.attribution}) — payment bypassed ($0.00 due). <button type="button" id="remove-coupon-link" style="background:none;border:0;padding:0;margin-left:6px;color:#4B763B;text-decoration:underline;font:inherit;cursor:pointer;">Remove</button>`;
         statusEl.className='coupon-status ok';
         const rm=document.getElementById('remove-coupon-link');
-        if(rm)rm.addEventListener('click',()=>{if($('#pay-coupon'))$('#pay-coupon').value='';applyCouponCode('');});
+        if(rm)rm.addEventListener('click',()=>{if($('#pay-coupon'))$('#pay-coupon').value='';applyCouponCode('',true);if(!stripeReady)initStripe();});
       }
       if(applyBtn){applyBtn.textContent='✓ Applied';applyBtn.classList.add('is-applied');}
       if(discountLine)discountLine.style.display='flex';
@@ -482,11 +482,18 @@ main.funnel-main{max-width:1240px;margin:auto;padding:32px 28px 80px;width:100%}
 
   if($('#apply-coupon-btn')){
     $('#apply-coupon-btn').addEventListener('click',()=>{
-      applyCouponCode($('#pay-coupon')?$('#pay-coupon').value:'',false);
+      const inputEl=$('#pay-coupon');
+      const val=inputEl?inputEl.value:'';
+      if(!val.trim()){
+        if(inputEl)inputEl.focus();
+        if($('#coupon-status')){$('#coupon-status').textContent='Please enter a sponsor or coupon code.';$('#coupon-status').className='coupon-status err';}
+        return;
+      }
+      applyCouponCode(val,false);
     });
   }
   if($('#pay-coupon')){
-    $('#pay-coupon').addEventListener('input',()=>{
+    const handleCouponLive=()=>{
       const val=$('#pay-coupon').value.trim();
       if(resolveCoupon(val)){
         applyCouponCode(val,true);
@@ -496,7 +503,9 @@ main.funnel-main{max-width:1240px;margin:auto;padding:32px 28px 80px;width:100%}
         $('#coupon-status').textContent='';
         $('#coupon-status').className='coupon-status';
       }
-    });
+    };
+    $('#pay-coupon').addEventListener('input',handleCouponLive);
+    $('#pay-coupon').addEventListener('change',handleCouponLive);
     $('#pay-coupon').addEventListener('keydown',e=>{
       if(e.key==='Enter'){
         e.preventDefault();
@@ -610,9 +619,9 @@ main.funnel-main{max-width:1240px;margin:auto;padding:32px 28px 80px;width:100%}
           }
         }
       }).mount('#payment-element');
-      stripeReady=true;$('#pay-btn').disabled=false;err.textContent='';
+      stripeReady=true;$('#pay-btn').disabled=false;if(err)err.textContent='';
     }catch(e){
-      if(err)err.textContent=e.message;
+      if(err&&!state.appliedCoupon)err.textContent=e.message;
     }
   }
 
@@ -658,7 +667,7 @@ main.funnel-main{max-width:1240px;margin:auto;padding:32px 28px 80px;width:100%}
     const fn=$('#pay-fn').value.trim(), ln=$('#pay-ln').value.trim(), em=$('#pay-em').value.trim(), ph=$('#pay-ph').value.trim(), org=$('#pay-org').value.trim();
     const consentEl=$('#pay-waiver-consent');
     if(!fn||!ln||!em){$('#pay-err').textContent='Please enter your first name, last name, and email address.';return}
-    if(!/^\S+@\S+\.\S+$/.test(em)){$('#pay-err').textContent='Please enter a valid email address.';return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){$('#pay-err').textContent='Please enter a valid email address.';return}
     if(consentEl&&!consentEl.checked){$('#pay-err').textContent='Please agree to the Participation Waiver terms and onboarding notifications before enrolling.';return}
     state.lead={fn,ln,org:org||(isCoupon?coupon.defaultOrg:'Independent Practice'),em,ph};
     syncLeadInputs();

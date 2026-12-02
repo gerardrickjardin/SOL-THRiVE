@@ -39,7 +39,7 @@ const COUPON_DEFINITIONS = [
 ];
 
 function normalizeCouponKey(raw) {
-  return String(raw || '').trim().toLowerCase().replace(/[\s_-]+/g, '');
+  return String(raw || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 
 function resolveCouponConfig(raw) {
