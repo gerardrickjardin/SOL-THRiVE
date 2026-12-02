@@ -5490,13 +5490,25 @@ a {
         border: 1.5px solid var(--ink-border, #1F1B16);
         color: var(--text-color, #1F1B16);
         box-shadow: 0 3px 0 rgba(31, 27, 22, 0.9);
-        padding: 0.68rem 1.25rem;
-        border-radius: 14px;
-        font-size: 0.88rem;
-        line-height: 1.45;
-        text-align: left;
-        margin: 0 auto 2.25rem;
+        padding: 0.62rem 1.2rem;
+        border-radius: 999px;
+        font-size: clamp(0.75rem, 0.96vw, 0.85rem);
+        line-height: 1.4;
+        text-align: center;
+        white-space: nowrap;
+        width: fit-content;
         max-width: 100%;
+        margin: 0 auto 2.25rem;
+    }
+
+    @media (max-width: 960px) {
+        .scarcity-banner {
+            white-space: normal;
+            border-radius: 14px;
+            font-size: 0.84rem;
+            text-align: left;
+            width: 100%;
+        }
     }
 
     .scarcity-pulse {
