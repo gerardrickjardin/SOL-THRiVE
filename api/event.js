@@ -24,7 +24,7 @@ const COUPON_DEFINITIONS = [
   },
   {
     code: 'Ayers22',
-    aliases: ['ayers22'],
+    aliases: ['ayers22', 'ayers222'],
     attribution_owner: 'Jsun',
     attribution_initiative: 'Jsun',
     default_org: 'Jsun (Ayers22)'
