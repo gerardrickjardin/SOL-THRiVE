@@ -926,27 +926,57 @@ const initThriveUI = () => {
         dialNumber: '(US) +1 567-331-1188',
         dialPin: '756 129 618#',
         moreNumbersUrl: 'https://tel.meet/bro-rgxh-rzd?pin=4024608972368',
-        gcalUrl: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=5+to+THRiVE+Lunch+%26+Learn&dates=${NEXT_LUNCH_AND_LEARN.dtstartUtc}/${NEXT_LUNCH_AND_LEARN.dtendUtc}&ctz=America/Denver&recur=RRULE:FREQ=WEEKLY;BYDAY=TU,TH&details=Google+Meet+joining+info%0AVideo+call+link%3A+https%3A%2F%2Fmeet.google.com%2Fbro-rgxh-rzd%0AOr+dial%3A+(US)+%2B1+567-331-1188+PIN%3A+756+129+618%23%0AMore+phone+numbers%3A+https%3A%2F%2Ftel.meet%2Fbro-rgxh-rzd%3Fpin%3D4024608972368&location=https%3A%2F%2Fmeet.google.com%2Fbro-rgxh-rzd`
+        gcalUrl: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=5+to+THRiVE+Lunch+%26+Learn&dates=${NEXT_LUNCH_AND_LEARN.dtstartUtc}/${NEXT_LUNCH_AND_LEARN.dtendUtc}&ctz=America/Denver&recur=RRULE:FREQ=WEEKLY;BYDAY=TU,TH&details=Google+Meet+joining+info%0AVideo+call+link%3A+https%3A%2F%2Fmeet.google.com%2Fbro-rgxh-rzd%0AOr+dial%3A+(US)+%2B1+567-331-1188+PIN%3A+756+129+618%23%0AMore+phone+numbers%3A+https%3A%2F%2Ftel.meet%2Fbro-rgxh-rzd%3Fpin%3D4024608972368&location=https%3A%2F%2Fmeet.google.com%2Fbro-rgxh-rzd`,
+        copyText: [
+            '5 to THRiVE Lunch & Learn',
+            'Time zone: America/Denver',
+            'Google Meet joining info',
+            'Video call link: https://meet.google.com/bro-rgxh-rzd',
+            'Or dial: (US) +1 567-331-1188 PIN: 756 129 618#',
+            'More phone numbers: https://tel.meet/bro-rgxh-rzd?pin=4024608972368'
+        ].join('\n')
     };
+
+    function bindMeetCopyButtons(rootEl) {
+        if (!rootEl) return;
+        rootEl.querySelectorAll('.js-copy-meet-details').forEach((btn) => {
+            if (btn._hasCopyListener) return;
+            btn._hasCopyListener = true;
+            btn.addEventListener('click', async () => {
+                const ok = await copyTextToClipboard(LUNCH_AND_LEARN_MEET.copyText);
+                const origLabel = btn.getAttribute('data-orig-label') || '📋 Copy Class Details';
+                btn.setAttribute('data-orig-label', origLabel);
+                if (!ok) {
+                    const detailsEl = rootEl.querySelector('.js-meet-copy-block');
+                    if (detailsEl) selectElementText(detailsEl);
+                }
+                btn.textContent = ok ? '✓ Copied!' : 'Selected — Press Ctrl/Cmd+C';
+                fireThriveHaptic(15);
+                setTimeout(() => { btn.textContent = origLabel; }, 2200);
+            });
+        });
+    }
 
     function renderLunchLearnJoinCardHtml() {
         return `
             <div style="margin-top:0.85rem;padding:1rem 1.1rem;border-radius:14px;border:2px solid #2D2A26;background:#FFFDF8;text-align:left;line-height:1.5;box-shadow:3px 3px 0 #2D2A26;">
-                <div style="font-weight:800;font-size:0.98rem;color:#1F1B16;margin-bottom:0.25rem;">${LUNCH_AND_LEARN_MEET.title}</div>
-                <div style="font-size:0.86rem;color:#4B443D;margin-bottom:0.55rem;">
-                    <strong>When:</strong> ${LUNCH_AND_LEARN_MEET.dateTimeLabel} (${LUNCH_AND_LEARN_MEET.timeZone})
+                <div style="font-weight:800;font-size:1rem;color:#1F1B16;margin-bottom:0.2rem;">${LUNCH_AND_LEARN_MEET.title}</div>
+                <div style="font-size:0.85rem;color:#4B443D;margin-bottom:0.65rem;">
+                    <strong>When:</strong> ${LUNCH_AND_LEARN_MEET.dateTimeLabel}<br>
+                    <strong>Time zone:</strong> ${LUNCH_AND_LEARN_MEET.timeZone}
                 </div>
-                <div style="margin-bottom:0.6rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                <div style="margin-bottom:0.75rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
                     <a href="${LUNCH_AND_LEARN_MEET.meetUrl}" target="_blank" rel="noopener noreferrer"
                        style="display:inline-flex;align-items:center;gap:6px;padding:0.55rem 0.95rem;border-radius:999px;background:#2E6B4E;color:#FFFDF8;font-weight:800;font-size:0.86rem;text-decoration:none;border:2px solid #2D2A26;">
                         &#128249; Join Google Meet &rarr;
                     </a>
-                    <a href="${LUNCH_AND_LEARN_MEET.gcalUrl}" target="_blank" rel="noopener noreferrer"
-                       style="display:inline-flex;align-items:center;gap:4px;padding:0.48rem 0.85rem;border-radius:10px;background:#FAF4E6;color:#1F1B16;font-weight:700;font-size:0.8rem;text-decoration:none;border:1.5px solid #2D2A26;">
-                        + Google Calendar
-                    </a>
+                    <button type="button" class="js-copy-meet-details" id="ll-copy-details-btn"
+                       style="display:inline-flex;align-items:center;gap:5px;padding:0.5rem 0.9rem;border-radius:999px;background:#F7EBD5;color:#1F1B16;font-weight:700;font-size:0.82rem;border:1.5px solid #2D2A26;cursor:pointer;">
+                        &#128203; Copy Class Details
+                    </button>
                 </div>
-                <div style="font-size:0.82rem;color:#2D2A26;word-break:break-word;">
+                <div class="js-meet-copy-block" style="font-size:0.83rem;color:#2D2A26;word-break:break-word;background:#FAF4E6;padding:0.75rem 0.85rem;border-radius:10px;border:1px solid rgba(31,27,22,0.18);">
+                    <div style="font-weight:700;margin-bottom:4px;">Google Meet joining info</div>
                     <div><strong>Video call link:</strong> <a href="${LUNCH_AND_LEARN_MEET.meetUrl}" target="_blank" rel="noopener noreferrer" style="color:#2B5B84;text-decoration:underline;font-weight:600;">${LUNCH_AND_LEARN_MEET.meetUrl}</a></div>
                     <div><strong>Or dial:</strong> <a href="tel:+15673311188" style="color:#2B5B84;text-decoration:underline;font-weight:600;">${LUNCH_AND_LEARN_MEET.dialNumber}</a> <strong>PIN:</strong> ${LUNCH_AND_LEARN_MEET.dialPin}</div>
                     <div><strong>More phone numbers:</strong> <a href="${LUNCH_AND_LEARN_MEET.moreNumbersUrl}" target="_blank" rel="noopener noreferrer" style="color:#2B5B84;text-decoration:underline;font-weight:600;">${LUNCH_AND_LEARN_MEET.moreNumbersUrl}</a></div>
@@ -1194,6 +1224,7 @@ const initThriveUI = () => {
                         if (inqMeetBox) {
                             inqMeetBox.innerHTML = renderLunchLearnJoinCardHtml();
                             inqMeetBox.style.display = 'block';
+                            bindMeetCopyButtons(inqMeetBox);
                         }
                         form.reset();
                         window.ThriveBotShield?.resetForm(form);
@@ -1320,15 +1351,17 @@ const initThriveUI = () => {
             llForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const fn = (document.getElementById('ll-first-name')?.value || '').trim();
+                const ln = (document.getElementById('ll-last-name')?.value || '').trim();
                 const em = (document.getElementById('ll-email')?.value || '').trim();
-                const practiceType = (document.getElementById('ll-practice-type')?.value || '').trim();
+                const ph = (document.getElementById('ll-phone')?.value || '').trim();
+                const phDigits = ph.replace(/\D/g, '');
                 const statusEl = document.getElementById('ll-status');
                 const calActionsEl = document.getElementById('ll-calendar-actions');
                 const submitBtn = document.getElementById('ll-submit-btn');
 
-                if (!fn || !em || !isValidEmailAddress(em) || !practiceType) {
+                if (!fn || !ln || !em || !isValidEmailAddress(em) || phDigits.length < 7) {
                     if (statusEl) {
-                        statusEl.textContent = 'Please enter your First Name, a valid Email Address, and select your Practice Type.';
+                        statusEl.textContent = 'Please enter your First Name, Last Name, a valid Email Address, and your Phone Number.';
                         statusEl.className = 'form-status-msg error';
                         statusEl.style.display = 'block';
                     }
@@ -1351,16 +1384,16 @@ const initThriveUI = () => {
                             type: 'lead',
                             data: {
                                 source: 'lunch_and_learn_tue_thu',
-                                practice_type: practiceType,
                                 meet_url: LUNCH_AND_LEARN_MEET.meetUrl,
-                                label: `5 to THRiVE Lunch & Learn (Next: ${NEXT_LUNCH_AND_LEARN.nextDateShort}) — ${practiceType}`
+                                label: `5 to THRiVE Lunch & Learn (Next: ${NEXT_LUNCH_AND_LEARN.nextDateShort}) — ${fn} ${ln}`,
+                                message: `Lunch & Learn Signup | ${fn} ${ln} | ${em} | ${ph}`
                             },
                             lead: {
                                 fn,
-                                ln: '',
+                                ln,
                                 em,
-                                ph: '',
-                                org: practiceType
+                                ph,
+                                org: 'Lunch & Learn Attendee'
                             },
                             _shield,
                             ts: new Date().toISOString()
@@ -1379,14 +1412,22 @@ const initThriveUI = () => {
                         return;
                     }
 
+                    try {
+                        localStorage.setItem('solThriveLead', JSON.stringify({
+                            fn, ln, em, ph, org: 'Lunch & Learn Attendee',
+                            first: fn, last: ln, email: em, phone: ph, organization: 'Lunch & Learn Attendee'
+                        }));
+                    } catch (_) { }
+
                     if (statusEl) {
-                        statusEl.textContent = `✓ Seat reserved for ${fn} (${practiceType})! Your calendar invite (.ics) has been downloaded and your Google Meet link is ready below.`;
+                        statusEl.textContent = `✓ Seat reserved for ${fn} ${ln}! Your class joining details are ready to copy below and your calendar invite (.ics) has been downloaded.`;
                         statusEl.className = 'form-status-msg success';
                         statusEl.style.display = 'block';
                     }
                     const llMeetBox = document.getElementById('ll-meet-join-box');
                     if (llMeetBox) {
                         llMeetBox.innerHTML = renderLunchLearnJoinCardHtml();
+                        bindMeetCopyButtons(llMeetBox);
                     }
                     if (calActionsEl) {
                         calActionsEl.style.display = 'block';
