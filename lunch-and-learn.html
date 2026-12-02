@@ -212,61 +212,70 @@
                     </div>
 
                     <div class="lunch-learn-form-card">
-                        <div class="form-card-badge">Quick Registration &bull; Auto Calendar Invite</div>
-                        <h2>Reserve Your Lunch &amp; Learn Seat</h2>
-                        <p class="form-card-sub">Enter your details below to reveal the Google Meet joining info,
-                            copy class details, and download your calendar invite.</p>
+                        <div class="lunch-form-card-top">
+                            <div>
+                                <span class="lunch-form-card-kicker">Free Live Briefing</span>
+                                <span class="lunch-form-card-subtitle">Tuesdays &amp; Thursdays &bull; 12:00 – 1:00 PM MT</span>
+                            </div>
+                            <span class="lunch-form-card-pill">FREE</span>
+                        </div>
+                        <div class="lunch-form-card-body">
+                            <div class="form-card-badge">Quick Registration &bull; Auto Calendar Invite</div>
+                            <h2>Reserve Your Lunch &amp; Learn Seat</h2>
+                            <p class="form-card-sub">Enter your details below to reveal the Google Meet joining info,
+                                copy class details, and download your calendar invite.</p>
 
-                        <form id="lunch-learn-form" class="lunch-form" data-bot-protect="true" novalidate>
-                            <div class="form-row-two">
-                                <div class="form-group">
-                                    <label for="ll-first-name">First Name *</label>
-                                    <input type="text" id="ll-first-name" name="first_name" autocomplete="given-name"
-                                        required>
+                            <form id="lunch-learn-form" class="lunch-form" data-bot-protect="true" novalidate>
+                                <div class="form-row-two">
+                                    <div class="form-group">
+                                        <label for="ll-first-name">First Name *</label>
+                                        <input type="text" id="ll-first-name" name="first_name" autocomplete="given-name"
+                                            required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="ll-last-name">Last Name *</label>
+                                        <input type="text" id="ll-last-name" name="last_name" autocomplete="family-name"
+                                            required>
+                                    </div>
                                 </div>
                                 <div class="form-group">
-                                    <label for="ll-last-name">Last Name *</label>
-                                    <input type="text" id="ll-last-name" name="last_name" autocomplete="family-name"
-                                        required>
+                                    <label for="ll-email">Email Address *</label>
+                                    <input type="email" id="ll-email" name="email" autocomplete="email" required>
                                 </div>
-                            </div>
-                            <div class="form-group">
-                                <label for="ll-email">Email Address *</label>
-                                <input type="email" id="ll-email" name="email" autocomplete="email" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="ll-phone">Phone Number *</label>
-                                <input type="tel" id="ll-phone" name="phone" autocomplete="tel"
-                                    placeholder="(555) 123-4567" required>
-                            </div>
-
-                            <div class="bot-shield-slot"></div>
-
-                            <button type="submit" class="cta-button primary btn-block" id="ll-submit-btn">
-                                Register &amp; Download Calendar Invite &rarr;
-                            </button>
-
-                            <div class="form-status-msg" id="ll-status" role="alert" style="display:none;"></div>
-
-                            <div class="ll-calendar-actions" id="ll-calendar-actions" style="display:none;">
-                                <div id="ll-meet-join-box"></div>
-                                <p class="ll-cal-title" id="ll-cal-schedule-label" style="margin-top:0.85rem;">&#128197; Add Tue &amp; Thu Lunch &amp; Learn (12:00 – 1:00 PM America/Denver) to Your Calendar:
-                                </p>
-                                <div class="ll-cal-btn-row">
-                                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=5+to+THRiVE+Lunch+%26+Learn&dates=20261203T190000Z/20261203T200000Z&ctz=America/Denver&recur=RRULE:FREQ=WEEKLY;BYDAY=TU,TH&details=Google+Meet+joining+info%0AVideo+call+link%3A+https%3A%2F%2Fmeet.google.com%2Fbro-rgxh-rzd%0AOr+dial%3A+(US)+%2B1+567-331-1188+PIN%3A+756+129+618%23%0AMore+phone+numbers%3A+https%3A%2F%2Ftel.meet%2Fbro-rgxh-rzd%3Fpin%3D4024608972368&location=https%3A%2F%2Fmeet.google.com%2Fbro-rgxh-rzd"
-                                        target="_blank" rel="noopener noreferrer" class="btn-session-sync"
-                                        id="ll-gcal-link">+ Google Calendar</a>
-                                    <button type="button" class="btn-session-sync" id="ll-ics-btn">&#128229; Outlook /
-                                        Apple (.ics)</button>
+                                <div class="form-group">
+                                    <label for="ll-phone">Phone Number *</label>
+                                    <input type="tel" id="ll-phone" name="phone" autocomplete="tel"
+                                        placeholder="(555) 123-4567" required>
                                 </div>
-                                <a href="funnel.html" class="cta-button secondary-outline btn-block"
-                                    style="margin-top:0.75rem;">Proceed to Founding Seat Checkout ($500) &rarr;</a>
-                            </div>
 
-                            <p class="ll-scarcity-footnote">&#128274; Capped at <strong>21 Founding Seats</strong> for
-                                the Monday, Dec 7 launch. Paid students are handed directly into our LearnWorlds LMS
-                                &amp; assigned to Squad A, B, or C.</p>
-                        </form>
+                                <div class="bot-shield-slot"></div>
+
+                                <button type="submit" class="cta-button primary btn-block" id="ll-submit-btn">
+                                    Register &amp; Download Calendar Invite &rarr;
+                                </button>
+
+                                <div class="form-status-msg" id="ll-status" role="alert" style="display:none;"></div>
+
+                                <div class="ll-calendar-actions" id="ll-calendar-actions" style="display:none;">
+                                    <div id="ll-meet-join-box"></div>
+                                    <p class="ll-cal-title" id="ll-cal-schedule-label" style="margin-top:0.85rem;">&#128197; Add Tue &amp; Thu Lunch &amp; Learn (12:00 – 1:00 PM America/Denver) to Your Calendar:
+                                    </p>
+                                    <div class="ll-cal-btn-row">
+                                        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=5+to+THRiVE+Lunch+%26+Learn&dates=20261203T190000Z/20261203T200000Z&ctz=America/Denver&recur=RRULE:FREQ=WEEKLY;BYDAY=TU,TH&details=Google+Meet+joining+info%0AVideo+call+link%3A+https%3A%2F%2Fmeet.google.com%2Fbro-rgxh-rzd%0AOr+dial%3A+(US)+%2B1+567-331-1188+PIN%3A+756+129+618%23%0AMore+phone+numbers%3A+https%3A%2F%2Ftel.meet%2Fbro-rgxh-rzd%3Fpin%3D4024608972368&location=https%3A%2F%2Fmeet.google.com%2Fbro-rgxh-rzd"
+                                            target="_blank" rel="noopener noreferrer" class="btn-session-sync"
+                                            id="ll-gcal-link">+ Google Calendar</a>
+                                        <button type="button" class="btn-session-sync" id="ll-ics-btn">&#128229; Outlook /
+                                            Apple (.ics)</button>
+                                    </div>
+                                    <a href="funnel.html" class="cta-button secondary-outline btn-block"
+                                        style="margin-top:0.75rem;">Proceed to Founding Seat Checkout ($500) &rarr;</a>
+                                </div>
+
+                                <p class="ll-scarcity-footnote">&#128274; Capped at <strong>21 Founding Seats</strong> for
+                                    the Monday, Dec 7 launch. Paid students are handed directly into our LearnWorlds LMS
+                                    &amp; assigned to Squad A, B, or C.</p>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>
