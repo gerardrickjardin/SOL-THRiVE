@@ -5572,17 +5572,21 @@ a {
     }
 
     .lunch-meta-icon {
-        width: 38px;
-        height: 38px;
+        width: 40px;
+        height: 40px;
         border-radius: 10px;
         background: var(--bg-cream, #F7EBD5);
-        border: 1.5px solid rgba(31, 27, 22, 0.22);
-        display: inline-flex;
+        border: 1.5px solid rgba(31, 27, 22, 0.24);
+        display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.15rem;
-        line-height: 1;
+        color: var(--text-color, #1F1B16);
+        line-height: 0;
         flex-shrink: 0;
+    }
+
+    .lunch-meta-icon svg {
+        display: block;
     }
 
     .lunch-meta-row strong {
@@ -5592,7 +5596,7 @@ a {
         margin-bottom: 0.15rem;
     }
 
-    .lunch-meta-row span {
+    .lunch-meta-row > div span {
         display: block;
         font-size: 0.85rem;
         color: var(--text-muted, #4E463D);
