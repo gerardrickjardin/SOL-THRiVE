@@ -852,14 +852,81 @@ const initThriveUI = () => {
         }
     ];
 
+    function getNextLunchAndLearnOccurrence(nowDate = new Date()) {
+        try {
+            const partsFmt = new Intl.DateTimeFormat('en-US', {
+                timeZone: 'America/Denver',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                weekday: 'short',
+                hour12: false
+            });
+            const toPartsMap = (d) => {
+                const map = {};
+                partsFmt.formatToParts(d).forEach(p => { if (p.type !== 'literal') map[p.type] = p.value; });
+                return map;
+            };
+            const nowParts = toPartsMap(nowDate);
+            const nowHour = Number(nowParts.hour || 0) % 24;
+            const baseNoonUtc = Date.UTC(Number(nowParts.year), Number(nowParts.month) - 1, Number(nowParts.day), 12, 0, 0);
+
+            for (let offset = 0; offset <= 7; offset++) {
+                const probe = new Date(baseNoonUtc + offset * 86400000);
+                const p = toPartsMap(probe);
+                if (p.weekday !== 'Tue' && p.weekday !== 'Thu') continue;
+                if (offset === 0 && nowHour >= 13) continue;
+
+                // Determine exact America/Denver UTC offset on that date (MST -07:00 or MDT -06:00)
+                const tzProbeNoon = Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day), 19, 0, 0);
+                const denverAt19Z = toPartsMap(new Date(tzProbeNoon));
+                const denverHourAt19Z = Number(denverAt19Z.hour || 12) % 24;
+                const startUtcHour = 19 - (denverHourAt19Z - 12);
+                const startDate = new Date(Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day), startUtcHour, 0, 0));
+                const endDate = new Date(startDate.getTime() + 3600000);
+                const fmtUtcCompact = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+                const nextDateLabel = new Intl.DateTimeFormat('en-US', {
+                    timeZone: 'America/Denver',
+                    weekday: 'long',
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric'
+                }).format(startDate);
+                const nextDateShort = new Intl.DateTimeFormat('en-US', {
+                    timeZone: 'America/Denver',
+                    weekday: 'short',
+                    month: 'short',
+                    day: 'numeric'
+                }).format(startDate);
+                return {
+                    nextDateLabel,
+                    nextDateShort,
+                    dtstartUtc: fmtUtcCompact(startDate),
+                    dtendUtc: fmtUtcCompact(endDate)
+                };
+            }
+        } catch (_) { }
+        return {
+            nextDateLabel: 'Thursday, December 3, 2026',
+            nextDateShort: 'Thu, Dec 3',
+            dtstartUtc: '20261203T190000Z',
+            dtendUtc: '20261203T200000Z'
+        };
+    }
+
+    const NEXT_LUNCH_AND_LEARN = getNextLunchAndLearnOccurrence();
+
     const LUNCH_AND_LEARN_MEET = {
         title: '5 to THRiVE Lunch & Learn',
-        dateTimeLabel: 'Tuesday, November 24 · 12:00 – 1:00pm',
+        dateTimeLabel: `Tuesdays & Thursdays · 12:00 – 1:00 PM MT (Next: ${NEXT_LUNCH_AND_LEARN.nextDateLabel})`,
         timeZone: 'America/Denver',
         meetUrl: 'https://meet.google.com/bro-rgxh-rzd',
         dialNumber: '(US) +1 567-331-1188',
         dialPin: '756 129 618#',
-        moreNumbersUrl: 'https://tel.meet/bro-rgxh-rzd?pin=4024608972368'
+        moreNumbersUrl: 'https://tel.meet/bro-rgxh-rzd?pin=4024608972368',
+        gcalUrl: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=5+to+THRiVE+Lunch+%26+Learn&dates=${NEXT_LUNCH_AND_LEARN.dtstartUtc}/${NEXT_LUNCH_AND_LEARN.dtendUtc}&ctz=America/Denver&recur=RRULE:FREQ=WEEKLY;BYDAY=TU,TH&details=Google+Meet+joining+info%0AVideo+call+link%3A+https%3A%2F%2Fmeet.google.com%2Fbro-rgxh-rzd%0AOr+dial%3A+(US)+%2B1+567-331-1188+PIN%3A+756+129+618%23%0AMore+phone+numbers%3A+https%3A%2F%2Ftel.meet%2Fbro-rgxh-rzd%3Fpin%3D4024608972368&location=https%3A%2F%2Fmeet.google.com%2Fbro-rgxh-rzd`
     };
 
     function renderLunchLearnJoinCardHtml() {
@@ -874,7 +941,7 @@ const initThriveUI = () => {
                        style="display:inline-flex;align-items:center;gap:6px;padding:0.55rem 0.95rem;border-radius:999px;background:#2E6B4E;color:#FFFDF8;font-weight:800;font-size:0.86rem;text-decoration:none;border:2px solid #2D2A26;">
                         &#128249; Join Google Meet &rarr;
                     </a>
-                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=5+to+THRiVE+Lunch+%26+Learn&dates=20261124T190000Z/20261124T200000Z&details=Google+Meet+joining+info%0AVideo+call+link%3A+https%3A%2F%2Fmeet.google.com%2Fbro-rgxh-rzd%0AOr+dial%3A+(US)+%2B1+567-331-1188+PIN%3A+756+129+618%23%0AMore+phone+numbers%3A+https%3A%2F%2Ftel.meet%2Fbro-rgxh-rzd%3Fpin%3D4024608972368&location=https%3A%2F%2Fmeet.google.com%2Fbro-rgxh-rzd" target="_blank" rel="noopener noreferrer"
+                    <a href="${LUNCH_AND_LEARN_MEET.gcalUrl}" target="_blank" rel="noopener noreferrer"
                        style="display:inline-flex;align-items:center;gap:4px;padding:0.48rem 0.85rem;border-radius:10px;background:#FAF4E6;color:#1F1B16;font-weight:700;font-size:0.8rem;text-decoration:none;border:1.5px solid #2D2A26;">
                         + Google Calendar
                     </a>
@@ -898,10 +965,11 @@ const initThriveUI = () => {
         ];
         (sessions || []).forEach(s => {
             lines.push('BEGIN:VEVENT');
-            lines.push(`UID:thrive-cohort-nov2026-w${s.week}@thrivecoaching.ai`);
-            lines.push('DTSTAMP:20261101T000000Z');
+            lines.push(`UID:thrive-cohort-dec2026-w${s.week}@thrivecoaching.ai`);
+            lines.push('DTSTAMP:20261202T000000Z');
             lines.push(`DTSTART:${s.dtstartUtc}`);
             lines.push(`DTEND:${s.dtendUtc}`);
+            if (s.rrule) lines.push(`RRULE:${s.rrule}`);
             lines.push(`SUMMARY:${s.title}`);
             lines.push(`DESCRIPTION:${s.description}`);
             lines.push(`LOCATION:${s.location || 'THRiVE Coaching Live Classroom (Zoom)'}`);
@@ -954,7 +1022,7 @@ const initThriveUI = () => {
                 const mode = el.getAttribute('data-lab-tz-mode');
                 const dateLabel = el.getAttribute('data-date-label') || '';
                 if (mode === 'lunch') {
-                    // Tue Nov 24, 2026 12:00 PM - 1:00 PM America/Denver MST (19:00 - 20:00 UTC)
+                    // Recurring Tuesdays & Thursdays 12:00 PM - 1:00 PM America/Denver MT
                     let lunchStr = '12:00 – 1:00 PM MT (America/Denver)';
                     if (tz === 'America/Denver') {
                         lunchStr = '12:00 – 1:00 PM MT (America/Denver)';
@@ -962,8 +1030,8 @@ const initThriveUI = () => {
                         lunchStr = '2:00 – 3:00 PM ET (60 min)';
                     } else if (tz) {
                         try {
-                            const startObj = new Date(Date.UTC(2026, 10, 24, 19, 0, 0));
-                            const endObj = new Date(Date.UTC(2026, 10, 24, 20, 0, 0));
+                            const startObj = new Date(NEXT_LUNCH_AND_LEARN.dtstartUtc.replace(/(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z/, '$1-$2-$3T$4:$5:$6Z'));
+                            const endObj = new Date(NEXT_LUNCH_AND_LEARN.dtendUtc.replace(/(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z/, '$1-$2-$3T$4:$5:$6Z'));
                             const tzOpt = tz === 'local' ? undefined : tz;
                             const sFmt = new Intl.DateTimeFormat('en-US', { timeZone: tzOpt, hour: 'numeric', minute: '2-digit' }).format(startObj);
                             const eFmt = new Intl.DateTimeFormat('en-US', { timeZone: tzOpt, hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(endObj);
@@ -1157,13 +1225,14 @@ const initThriveUI = () => {
     };
 
     const LUNCH_AND_LEARN_SESSION = {
-        week: 'lunch-learn-nov24',
+        week: 'lunch-learn-tue-thu',
         title: "5 to THRiVE Lunch & Learn",
-        description: "Tuesday, November 24 · 12:00 – 1:00pm (America/Denver)\\nGoogle Meet joining info\\nVideo call link: https://meet.google.com/bro-rgxh-rzd\\nOr dial: (US) +1 567-331-1188 PIN: 756 129 618#\\nMore phone numbers: https://tel.meet/bro-rgxh-rzd?pin=4024608972368",
+        description: "Every Tuesday & Thursday · 12:00 – 1:00pm (America/Denver)\\nGoogle Meet joining info\\nVideo call link: https://meet.google.com/bro-rgxh-rzd\\nOr dial: (US) +1 567-331-1188 PIN: 756 129 618#\\nMore phone numbers: https://tel.meet/bro-rgxh-rzd?pin=4024608972368",
         location: LUNCH_AND_LEARN_MEET.meetUrl,
         url: LUNCH_AND_LEARN_MEET.meetUrl,
-        dtstartUtc: "20261124T190000Z", // Tue Nov 24 12:00 PM America/Denver MST = 19:00 UTC
-        dtendUtc: "20261124T200000Z"
+        dtstartUtc: NEXT_LUNCH_AND_LEARN.dtstartUtc,
+        dtendUtc: NEXT_LUNCH_AND_LEARN.dtendUtc,
+        rrule: "FREQ=WEEKLY;BYDAY=TU,TH"
     };
 
     const PRACTITIONER_LAB_SESSIONS = [
@@ -1220,13 +1289,26 @@ const initThriveUI = () => {
 
     function downloadLunchAndLearnIcs() {
         const ics = generateIcsContent([LUNCH_AND_LEARN_SESSION]);
-        triggerIcsDownload('thrive-lunch-and-learn-nov24.ics', ics);
+        triggerIcsDownload('thrive-lunch-and-learn-tue-thu.ics', ics);
         fireThriveHaptic(15);
     }
 
     const initLunchAndLearnForm = () => {
         const llForm = document.getElementById('lunch-learn-form');
         const llIcsBtn = document.getElementById('ll-ics-btn');
+        const llNextLabel = document.getElementById('ll-next-session-label');
+        const llGcalLink = document.getElementById('ll-gcal-link');
+        const llCalTitle = document.getElementById('ll-cal-schedule-label');
+
+        if (llNextLabel) {
+            llNextLabel.textContent = `12:00 – 1:00 PM MT (America/Denver) • Next Live Session: ${NEXT_LUNCH_AND_LEARN.nextDateLabel}`;
+        }
+        if (llGcalLink) {
+            llGcalLink.href = LUNCH_AND_LEARN_MEET.gcalUrl;
+        }
+        if (llCalTitle) {
+            llCalTitle.textContent = `📅 Add Tue & Thu Lunch & Learn (Next: ${NEXT_LUNCH_AND_LEARN.nextDateShort}, 12:00 – 1:00 PM MT) to Your Calendar:`;
+        }
 
         if (llIcsBtn && !llIcsBtn._hasLlIcsListener) {
             llIcsBtn._hasLlIcsListener = true;
@@ -1268,10 +1350,10 @@ const initThriveUI = () => {
                         body: JSON.stringify({
                             type: 'lead',
                             data: {
-                                source: 'lunch_and_learn_nov24',
+                                source: 'lunch_and_learn_tue_thu',
                                 practice_type: practiceType,
                                 meet_url: LUNCH_AND_LEARN_MEET.meetUrl,
-                                label: `5 to THRiVE Lunch & Learn (Nov 24) — ${practiceType}`
+                                label: `5 to THRiVE Lunch & Learn (Next: ${NEXT_LUNCH_AND_LEARN.nextDateShort}) — ${practiceType}`
                             },
                             lead: {
                                 fn,
@@ -1352,6 +1434,18 @@ const initThriveUI = () => {
     if (document.getElementById('lunch-learn-form')) {
         initLunchAndLearnForm();
     }
+
+    const syncSuccessLunchMeet = () => {
+        const successWhen = document.querySelector('#success-lunch-meet .lunch-meet-when');
+        const successGcal = document.getElementById('success-gcal-btn');
+        if (successWhen) {
+            successWhen.textContent = `📅 Tuesdays & Thursdays · 12:00 – 1:00 PM MT (Next: ${NEXT_LUNCH_AND_LEARN.nextDateShort})`;
+        }
+        if (successGcal) {
+            successGcal.href = LUNCH_AND_LEARN_MEET.gcalUrl;
+        }
+    };
+    syncSuccessLunchMeet();
 
     // Update any dossier status pills on the page
     if (window.ThriveCoachingDossier && typeof window.ThriveCoachingDossier.refreshStatusBadges === 'function') {

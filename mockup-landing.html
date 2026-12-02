@@ -779,7 +779,7 @@
               </div>
               <div class="resources-group">
                 <div class="resources-group-label">Events</div>
-                <a href="lunch-and-learn.html">Thursday Lunch &amp; Learn</a>
+                <a href="lunch-and-learn.html">Tue &amp; Thu Lunch &amp; Learn</a>
                 <a href="clinical-ecosystem.html#survey">Ready to 3x Follow-Through?</a>
               </div>
             </div>
@@ -822,7 +822,7 @@
             </div>
             <div class="resources-group">
               <div class="resources-group-label">Events</div>
-              <a href="lunch-and-learn.html">Thursday Lunch &amp; Learn</a>
+              <a href="lunch-and-learn.html">Tue &amp; Thu Lunch &amp; Learn</a>
               <a href="clinical-ecosystem.html#survey">Ready to 3x Follow-Through?</a>
             </div>
           </div>
@@ -939,7 +939,7 @@
             <span class="lunch-meet-tz">America/Denver (MT)</span>
           </div>
           <h3 class="lunch-meet-title">5 to THRiVE Lunch &amp; Learn</h3>
-          <p class="lunch-meet-when">&#128197; Tuesday, November 24 &middot; 12:00 &ndash; 1:00 PM</p>
+          <p class="lunch-meet-when">&#128197; Tuesdays &amp; Thursdays &middot; 12:00 &ndash; 1:00 PM (Next: Thu, Dec 3)</p>
           <div class="lunch-meet-cta-row">
             <a href="https://meet.google.com/bro-rgxh-rzd" target="_blank" rel="noopener noreferrer" class="meet-join-cta" id="success-meet-join-btn">
               &#128249; Join Google Meet &rarr;
@@ -948,7 +948,7 @@
           <div class="lunch-cal-section">
             <span class="lunch-cal-label">Add Event to Your Calendar</span>
             <div class="lunch-cal-row">
-              <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=5+to+THRiVE+Lunch+%26+Learn&dates=20261124T190000Z/20261124T200000Z&details=Google+Meet+joining+info%0AVideo+call+link%3A+https%3A%2F%2Fmeet.google.com%2Fbro-rgxh-rzd%0AOr+dial%3A+(US)+%2B1+567-331-1188+PIN%3A+756+129+618%23%0AMore+phone+numbers%3A+https%3A%2F%2Ftel.meet%2Fbro-rgxh-rzd%3Fpin%3D4024608972368&location=https%3A%2F%2Fmeet.google.com%2Fbro-rgxh-rzd" target="_blank" rel="noopener noreferrer" class="meet-cal-btn" id="success-gcal-btn">+ Google Calendar</a>
+              <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=5+to+THRiVE+Lunch+%26+Learn&dates=20261203T190000Z/20261203T200000Z&ctz=America/Denver&recur=RRULE:FREQ=WEEKLY;BYDAY=TU,TH&details=Google+Meet+joining+info%0AVideo+call+link%3A+https%3A%2F%2Fmeet.google.com%2Fbro-rgxh-rzd%0AOr+dial%3A+(US)+%2B1+567-331-1188+PIN%3A+756+129+618%23%0AMore+phone+numbers%3A+https%3A%2F%2Ftel.meet%2Fbro-rgxh-rzd%3Fpin%3D4024608972368&location=https%3A%2F%2Fmeet.google.com%2Fbro-rgxh-rzd" target="_blank" rel="noopener noreferrer" class="meet-cal-btn" id="success-gcal-btn">+ Google Calendar</a>
               <button type="button" class="meet-cal-btn" id="success-ics-btn">&#128229; Apple / Outlook (.ics)</button>
             </div>
           </div>
@@ -1397,12 +1397,13 @@
             'CALSCALE:GREGORIAN',
             'METHOD:PUBLISH',
             'BEGIN:VEVENT',
-            'UID:thrive-lunch-learn-nov24-2026@thrivecoaching.ai',
-            'DTSTAMP:20261101T000000Z',
-            'DTSTART:20261124T190000Z',
-            'DTEND:20261124T200000Z',
+            'UID:thrive-lunch-learn-tue-thu@thrivecoaching.ai',
+            'DTSTAMP:20261202T000000Z',
+            'DTSTART:20261203T190000Z',
+            'DTEND:20261203T200000Z',
+            'RRULE:FREQ=WEEKLY;BYDAY=TU,TH',
             'SUMMARY:5 to THRiVE Lunch & Learn',
-            'DESCRIPTION:Google Meet joining info\\nVideo call link: https://meet.google.com/bro-rgxh-rzd\\nOr dial: (US) +1 567-331-1188 PIN: 756 129 618#\\nMore phone numbers: https://tel.meet/bro-rgxh-rzd?pin=4024608972368',
+            'DESCRIPTION:Every Tuesday & Thursday · 12:00 – 1:00pm (America/Denver)\\nGoogle Meet joining info\\nVideo call link: https://meet.google.com/bro-rgxh-rzd\\nOr dial: (US) +1 567-331-1188 PIN: 756 129 618#\\nMore phone numbers: https://tel.meet/bro-rgxh-rzd?pin=4024608972368',
             'LOCATION:https://meet.google.com/bro-rgxh-rzd',
             'URL:https://meet.google.com/bro-rgxh-rzd',
             'STATUS:CONFIRMED',
@@ -1412,7 +1413,7 @@
           const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
-          a.href = url; a.download = 'thrive-lunch-and-learn-nov24.ics';
+          a.href = url; a.download = 'thrive-lunch-and-learn-tue-thu.ics';
           document.body.appendChild(a); a.click(); document.body.removeChild(a);
           setTimeout(() => URL.revokeObjectURL(url), 1000);
         });
