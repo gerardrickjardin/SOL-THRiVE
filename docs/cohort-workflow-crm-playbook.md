@@ -5,12 +5,16 @@ Ensure these environment variables are configured in Vercel (`sol-th-ri-ve`) for
 - `VISION_CONTROL_WEBHOOK_URL` — Inbound Webhook URL from your Vision Control / GoHighLevel workflow
 - `VISION_CONTROL_API_KEY` — Optional Bearer auth token if your webhook validates `Authorization`
 - `STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` — Live Stripe checkout & payment webhook verification
+- `GOOGLE_SHEETS_WEBHOOK_URL` — Apps Script Web App `/exec` URL from `docs/google-sheets-apps-script.gs` to mirror registrations live into Google Sheets (`THRiVE Coaching — Registrations & Leads Tracker`)
+- `GOOGLE_SHEETS_WEBHOOK_SECRET` — Optional shared token matching Apps Script property `WEBHOOK_SECRET`
+- `GOOGLE_SHEETS_SPREADSHEET_ID` — Optional override (defaults to `1OBsvT9R6j0mfQx-N9O29xeJjSmJ60wByd_t2GMWgx0U`)
+- `GOOGLE_SERVICE_ACCOUNT_JSON` — Optional Google Service Account JSON alternative if appending via Google Sheets API v4 instead of Apps Script
 
 ---
 
 ## 2. Pipeline Architecture (`21-Day THRiVE Sprint — Cohort Pipeline`)
 Create one dedicated pipeline in Vision Control with 6 ordered stages:
-1. **Lead / Lunch & Learn** (`event_source` = `lunch-and-learn`, `cohort-inquiry`, `support-desk`)
+1. **Lead / Lunch & Learn** (`event_source` = `lunch_and_learn_tue_thu`, `lunch-and-learn`, `cohort-inquiry`, `support-desk`)
 2. **Seat Reserved / Paid** (`event_source` = `stripe-payment`, `amount_usd` = `500`)
 3. **Waiver Signed — Onboarding Ready** (`event_source` = `thrive-waiver`, `waiver_signed` = `true`)
 4. **Session 0 Pre-Flight Complete** (`event_source` = `thrive-report-complete` & `flow-survey-complete`)

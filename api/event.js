@@ -1,8 +1,9 @@
 const { verifyRequest, validateLeadPayload } = require('./_bot-shield');
+const { mirrorToGoogleSheets } = require('./_sheets');
 
-// Forwards funnel events (lead, vote, booking, payment) to Vision Control.
-// Vision Control's real API/webhook format isn't confirmed yet: adjust `forward()` below once known.
-async function forward(payload) {
+// Forwards funnel events (lead, vote, booking, payment) to Vision Control and Google Sheets.
+// Vision Control's real API/webhook format isn't confirmed yet: adjust `forwardToVisionControl()` below once known.
+async function forwardToVisionControl(payload) {
   const url = process.env.VISION_CONTROL_WEBHOOK_URL;
   if (!url) {
     console.log('[funnel-event]', JSON.stringify(payload)); // fallback: visible in Vercel logs
@@ -12,6 +13,21 @@ async function forward(payload) {
   if (process.env.VISION_CONTROL_API_KEY) headers.Authorization = `Bearer ${process.env.VISION_CONTROL_API_KEY}`;
   const r = await fetch(url, { method: 'POST', headers, body: JSON.stringify(payload) });
   if (!r.ok) throw new Error(`Vision Control responded ${r.status}`);
+}
+
+async function forward(payload) {
+  const [visionResult, sheetsResult] = await Promise.allSettled([
+    forwardToVisionControl(payload),
+    mirrorToGoogleSheets(payload)
+  ]);
+
+  if (sheetsResult.status === 'rejected') {
+    console.error('[sheets-mirror-error]', sheetsResult.reason?.message || sheetsResult.reason);
+  }
+
+  if (visionResult.status === 'rejected') {
+    throw visionResult.reason;
+  }
 }
 
 const COUPON_DEFINITIONS = [
