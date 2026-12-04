@@ -4,7 +4,8 @@ const { mirrorToGoogleSheets } = require('./_sheets');
 // Forwards funnel events (lead, vote, booking, payment) to Vision Control and Google Sheets.
 // Vision Control's real API/webhook format isn't confirmed yet: adjust `forwardToVisionControl()` below once known.
 async function forwardToVisionControl(payload) {
-  const url = process.env.VISION_CONTROL_WEBHOOK_URL;
+  const isStripePayment = payload && (payload.type === 'payment' || payload.source === 'stripe-payment');
+  const url = (isStripePayment && process.env.VISION_CONTROL_PAYMENT_WEBHOOK_URL) || process.env.VISION_CONTROL_WEBHOOK_URL;
   if (!url) {
     console.log('[funnel-event]', JSON.stringify(payload)); // fallback: visible in Vercel logs
     return;
