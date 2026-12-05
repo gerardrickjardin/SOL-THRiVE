@@ -919,16 +919,17 @@ const initThriveUI = () => {
     const NEXT_LUNCH_AND_LEARN = getNextLunchAndLearnOccurrence();
 
     const LUNCH_AND_LEARN_MEET = {
-        title: '5 to THRiVE Lunch & Learn',
-        dateTimeLabel: `Tuesdays & Thursdays · 12:00 – 1:00 PM MT (Next: ${NEXT_LUNCH_AND_LEARN.nextDateLabel})`,
+        title: '5 to THRiVE Coaching Class',
+        dateTimeLabel: 'Mon & Thu (Dec 7, 10, 14 & 17) · 6:00 – 8:00 PM MT',
         timeZone: 'America/Denver',
         meetUrl: 'https://meet.google.com/sak-qbxc-ogf',
         dialNumber: '(US) +1 276-582-1175',
         dialPin: '561 675 341#',
         moreNumbersUrl: 'https://tel.meet/sak-qbxc-ogf?pin=1876783388003',
-        gcalUrl: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=5+to+THRiVE+Lunch+%26+Learn&dates=${NEXT_LUNCH_AND_LEARN.dtstartUtc}/${NEXT_LUNCH_AND_LEARN.dtendUtc}&ctz=America/Denver&recur=RRULE:FREQ=WEEKLY;BYDAY=TU,TH&details=Google+Meet+joining+info%0AVideo+call+link%3A+https%3A%2F%2Fmeet.google.com%2Fsak-qbxc-ogf%0AOr+dial%3A+(US)+%2B1+276-582-1175+PIN%3A+561+675+341%23%0AMore+phone+numbers%3A+https%3A%2F%2Ftel.meet%2Fsak-qbxc-ogf%3Fpin%3D1876783388003&location=https%3A%2F%2Fmeet.google.com%2Fsak-qbxc-ogf`,
+        gcalUrl: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=5+to+THRiVE+Coaching+Class+(4+Sessions)&dates=20261208T010000Z/20261208T030000Z&ctz=America/Denver&recur=RRULE:FREQ=WEEKLY;BYDAY=MO,TH;COUNT=4&details=Google+Meet+joining+info%0AVideo+call+link%3A+https%3A%2F%2Fmeet.google.com%2Fsak-qbxc-ogf%0AOr+dial%3A+(US)+%2B1+276-582-1175+PIN%3A+561+675+341%23%0AMore+phone+numbers%3A+https%3A%2F%2Ftel.meet%2Fsak-qbxc-ogf%3Fpin%3D1876783388003&location=https%3A%2F%2Fmeet.google.com%2Fsak-qbxc-ogf`,
         copyText: [
-            '5 to THRiVE Lunch & Learn',
+            '5 to THRiVE Coaching Class',
+            'Mon & Thu (Dec 7, 10, 14 & 17) · 6:00 – 8:00 PM MT',
             'Time zone: America/Denver',
             'Google Meet joining info',
             'Video call link: https://meet.google.com/sak-qbxc-ogf',
@@ -978,7 +979,7 @@ const initThriveUI = () => {
                 <div class="js-meet-copy-block" style="font-size:0.83rem;color:#2D2A26;word-break:break-word;background:#FAF4E6;padding:0.75rem 0.85rem;border-radius:10px;border:1px solid rgba(31,27,22,0.18);">
                     <div style="font-weight:700;margin-bottom:4px;">Google Meet joining info</div>
                     <div><strong>Video call link:</strong> <a href="${LUNCH_AND_LEARN_MEET.meetUrl}" target="_blank" rel="noopener noreferrer" style="color:#2B5B84;text-decoration:underline;font-weight:600;">${LUNCH_AND_LEARN_MEET.meetUrl}</a></div>
-                    <div><strong>Or dial:</strong> <a href="tel:+15673311188" style="color:#2B5B84;text-decoration:underline;font-weight:600;">${LUNCH_AND_LEARN_MEET.dialNumber}</a> <strong>PIN:</strong> ${LUNCH_AND_LEARN_MEET.dialPin}</div>
+                    <div><strong>Or dial:</strong> <a href="tel:+12765821175" style="color:#2B5B84;text-decoration:underline;font-weight:600;">${LUNCH_AND_LEARN_MEET.dialNumber}</a> <strong>PIN:</strong> ${LUNCH_AND_LEARN_MEET.dialPin}</div>
                     <div><strong>More phone numbers:</strong> <a href="${LUNCH_AND_LEARN_MEET.moreNumbersUrl}" target="_blank" rel="noopener noreferrer" style="color:#2B5B84;text-decoration:underline;font-weight:600;">${LUNCH_AND_LEARN_MEET.moreNumbersUrl}</a></div>
                 </div>
             </div>
@@ -1002,7 +1003,7 @@ const initThriveUI = () => {
             if (s.rrule) lines.push(`RRULE:${s.rrule}`);
             lines.push(`SUMMARY:${s.title}`);
             lines.push(`DESCRIPTION:${s.description}`);
-            lines.push(`LOCATION:${s.location || 'THRiVE Coaching Live Classroom (Zoom)'}`);
+            lines.push(`LOCATION:${s.location || LUNCH_AND_LEARN_MEET.meetUrl}`);
             if (s.url) lines.push(`URL:${s.url}`);
             lines.push('STATUS:CONFIRMED');
             lines.push('END:VEVENT');
@@ -1256,18 +1257,17 @@ const initThriveUI = () => {
     };
 
     const LUNCH_AND_LEARN_SESSION = {
-        week: 'lunch-learn-tue-thu',
-        title: "5 to THRiVE Lunch & Learn",
-        description: "Every Tuesday & Thursday · 12:00 – 1:00pm (America/Denver)\\nGoogle Meet joining info\\nVideo call link: https://meet.google.com/sak-qbxc-ogf\\nOr dial: (US) +1 276-582-1175 PIN: 561 675 341#\\nMore phone numbers: https://tel.meet/sak-qbxc-ogf?pin=1876783388003",
+        week: 'class-series-dec2026',
+        title: "5 to THRiVE Coaching Class",
+        description: "Mon & Thu (Dec 7, 10, 14 & 17) · 6:00 – 8:00pm (America/Denver)\\nGoogle Meet joining info\\nVideo call link: https://meet.google.com/sak-qbxc-ogf\\nOr dial: (US) +1 276-582-1175 PIN: 561 675 341#\\nMore phone numbers: https://tel.meet/sak-qbxc-ogf?pin=1876783388003",
         location: LUNCH_AND_LEARN_MEET.meetUrl,
         url: LUNCH_AND_LEARN_MEET.meetUrl,
-        dtstartUtc: NEXT_LUNCH_AND_LEARN.dtstartUtc,
-        dtendUtc: NEXT_LUNCH_AND_LEARN.dtendUtc,
-        rrule: "FREQ=WEEKLY;BYDAY=TU,TH"
+        dtstartUtc: "20261208T010000Z",
+        dtendUtc: "20261208T030000Z",
+        rrule: "FREQ=WEEKLY;BYDAY=MO,TH;COUNT=4"
     };
 
     const PRACTITIONER_LAB_SESSIONS = [
-        LUNCH_AND_LEARN_SESSION,
         {
             week: 'session0-preflight-sat',
             title: "Session 0 (Saturday): Pre-Flight Onboarding & Drop-In Tech Clinic",
@@ -1328,7 +1328,7 @@ const initThriveUI = () => {
 
     function downloadLunchAndLearnIcs() {
         const ics = generateIcsContent([LUNCH_AND_LEARN_SESSION]);
-        triggerIcsDownload('thrive-lunch-and-learn-tue-thu.ics', ics);
+        triggerIcsDownload('thrive-5-to-thrive-classes.ics', ics);
         fireThriveHaptic(15);
     }
 
@@ -1340,13 +1340,13 @@ const initThriveUI = () => {
         const llCalTitle = document.getElementById('ll-cal-schedule-label');
 
         if (llNextLabel) {
-            llNextLabel.textContent = `12:00 – 1:00 PM MT (America/Denver) • Next Live Session: ${NEXT_LUNCH_AND_LEARN.nextDateLabel}`;
+            llNextLabel.textContent = `6:00 – 8:00 PM MT (America/Denver) • Mon Dec 7, Thu Dec 10, Mon Dec 14 & Thu Dec 17`;
         }
         if (llGcalLink) {
             llGcalLink.href = LUNCH_AND_LEARN_MEET.gcalUrl;
         }
         if (llCalTitle) {
-            llCalTitle.textContent = `📅 Add Tue & Thu Lunch & Learn (Next: ${NEXT_LUNCH_AND_LEARN.nextDateShort}, 12:00 – 1:00 PM MT) to Your Calendar:`;
+            llCalTitle.textContent = `📅 Add 5 to THRiVE Coaching Classes (Mon & Thu Dec 7–17, 6:00 – 8:00 PM MT) to Your Calendar:`;
         }
 
         if (llIcsBtn && !llIcsBtn._hasLlIcsListener) {
@@ -1391,17 +1391,17 @@ const initThriveUI = () => {
                         body: JSON.stringify({
                             type: 'lead',
                             data: {
-                                source: 'lunch_and_learn_tue_thu',
+                                source: 'class_access_dec7',
                                 meet_url: LUNCH_AND_LEARN_MEET.meetUrl,
-                                label: `5 to THRiVE Lunch & Learn (Next: ${NEXT_LUNCH_AND_LEARN.nextDateShort}) — ${fn} ${ln}`,
-                                message: `Lunch & Learn Signup | ${fn} ${ln} | ${em} | ${ph}`
+                                label: `5 to THRiVE Coaching Class Access — ${fn} ${ln}`,
+                                message: `Class Access Signup | ${fn} ${ln} | ${em} | ${ph}`
                             },
                             lead: {
                                 fn,
                                 ln,
                                 em,
                                 ph,
-                                org: 'Lunch & Learn Attendee'
+                                org: '5 to THRiVE Class Attendee'
                             },
                             _shield,
                             ts: new Date().toISOString()
@@ -1422,8 +1422,8 @@ const initThriveUI = () => {
 
                     try {
                         localStorage.setItem('solThriveLead', JSON.stringify({
-                            fn, ln, em, ph, org: 'Lunch & Learn Attendee',
-                            first: fn, last: ln, email: em, phone: ph, organization: 'Lunch & Learn Attendee'
+                            fn, ln, em, ph, org: '5 to THRiVE Class Attendee',
+                            first: fn, last: ln, email: em, phone: ph, organization: '5 to THRiVE Class Attendee'
                         }));
                     } catch (_) { }
 

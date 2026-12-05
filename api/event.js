@@ -9,10 +9,6 @@ const VISION_CONTROL_WEBHOOK_ROUTES = [
     envKey: 'VISION_CONTROL_PAYMENT_WEBHOOK_URL'
   },
   {
-    match: (p) => ['lunch_and_learn_tue_thu', 'lunch-and-learn'].includes(p.source || p.event_source),
-    envKey: 'VISION_CONTROL_LUNCH_WEBHOOK_URL'
-  },
-  {
     match: (p) => ['coupon_sponsored_enrollment', 'thrive-waiver'].includes(p.source || p.event_source),
     envKey: 'VISION_CONTROL_CLASS_WEBHOOK_URL'
   }

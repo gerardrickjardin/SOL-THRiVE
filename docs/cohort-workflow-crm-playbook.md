@@ -5,7 +5,6 @@ Ensure these environment variables are configured in Vercel (`sol-th-ri-ve`) for
 - `VISION_CONTROL_WEBHOOK_URL` — Default Inbound Webhook URL from Vision Control (`Thrive Coaching Landing Page Form`)
 - `VISION_CONTROL_PAYMENT_WEBHOOK_URL` — Dedicated Inbound Webhook URL for Stripe payments (`SOL THRiVE — Stripe Payment Automation`)
 - `VISION_CONTROL_CLASS_WEBHOOK_URL` — Dedicated Inbound Webhook URL for Claim-a-Seat coupon enrollments & waivers (`SOL THRiVE — Claim a Seat & Class Onboarding`)
-- `VISION_CONTROL_LUNCH_WEBHOOK_URL` — Dedicated Inbound Webhook URL for Lunch & Learn signups (`SOL THRiVE — Lunch & Learn Automation`)
 - `VISION_CONTROL_API_KEY` — Optional Bearer auth token if your webhook validates `Authorization`
 - `STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` — Live Stripe checkout & payment webhook verification
 - `GOOGLE_SHEETS_WEBHOOK_URL` — Apps Script Web App `/exec` URL from `docs/google-sheets-apps-script.gs` to mirror registrations live into Google Sheets (`THRiVE Coaching — Registrations & Leads Tracker`)
@@ -86,7 +85,7 @@ All 6 stages of **`Marketing Pipeline`** inside Vision Control (`THRiVE Coaching
 | :--- | :--- | :--- | :--- | :--- |
 | **1. `New Lead`** | `Thrive Coaching Landing Page Form` | `Stage 01 — New Lead` | `stage-new-lead` (skips intro email if `thrive coaching landing` tag exists) | Welcome Email (`team@thrivecoaching.ai`) + 1-day Task for manual entries + Note |
 | **2. `Contacted`** | Manual move / outreach | `Stage 02 — Contacted` | `stage-contacted` | Outreach Next Steps Email (`/classes`, `/profile`) + 2-day follow-up Task + Note |
-| **3. `Qualified`** | `SOL THRiVE — Lunch & Learn Automation` | `Stage 03 — Qualified` | `stage-qualified` (skips invite if `lunch-and-learn` tag exists) | Lunch & Learn Invite Email + SMS (with Google Meet link) for manual moves + Note |
+| **3. `Qualified`** | Manual move / qualified intake | `Stage 03 — Qualified` | `stage-qualified` | 5 to THRiVE Coaching Classes invite Email + SMS (`https://meet.google.com/sak-qbxc-ogf`, Mon & Thu Dec 7–17 · 6–8pm MT) + Note |
 | **4. `Proposal Sent`** | Manual move / proposal | `Stage 04 — Proposal Sent` | `stage-proposal-sent` (2-day nudge skips if `stripe-paid` or `coupon-enrolled`) | Seat Link Email (`/funnel`), SMS (if Phone), Team Email Alert, 2-day Follow-Up |
 | **5. `Negotiation`** | Manual move / sponsorship | `Stage 05 — Negotiation` | `stage-negotiation` | Team Priority Email Alert, 1-day Task, Sponsorship/Billing Check-In Email |
 | **6. `Closed` (`Won`)** | `SOL THRiVE — Stripe Payment Automation` & `Claim a Seat & Class Onboarding` | `Stage 06 — Closed (Won)` | `stage-closed-won` (`onboarding-orchestrated` if `stripe-paid` or `coupon-enrolled`; else `manual-close-onboarded`) | Skips duplicates for web checkout/coupons; sends full Onboarding + SMS + 5-min Tech Setup + Team Alert for manual closes |
@@ -95,4 +94,4 @@ All 6 stages of **`Marketing Pipeline`** inside Vision Control (`THRiVE Coaching
 1. **Contact Tags (`stage-*`):** Check a Contact or Opportunity card for `stage-new-lead`, `stage-contacted`, `stage-qualified`, `stage-proposal-sent`, `stage-negotiation`, `stage-closed-won`, plus `onboarding-orchestrated` or `manual-close-onboarded`.
 2. **Contact Notes (`[Auto • Stage XX: ...]`):** Every stage workflow logs a timestamped Note stating whether it ran actions or skipped duplicates.
 3. **Workflow Enrolled Count & Execution Logs:** Open `Automation → Workflows → THRiVE Coaching → THRiVE — Pipeline Stages` -> click any `Stage 01–06` workflow -> **Execution Logs** to verify exact `Executed` / `Skipped` paths and email/SMS status.
-4. **Team Notification Emails:** `Proposal Sent`, `Negotiation`, `Closed`, `Stripe Payment`, `Claim a Seat`, and `Lunch & Learn` send email alerts to all users (`Gerard Jardin <gerard@soltheory.com>` and `Steve Huff <steve@soltheory.com>`).
+4. **Team Notification Emails:** `Proposal Sent`, `Negotiation`, `Closed`, `Stripe Payment`, and `Claim a Seat` send email alerts to all users (`Gerard Jardin <gerard@soltheory.com>` and `Steve Huff <steve@soltheory.com>`).
