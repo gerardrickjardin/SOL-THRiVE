@@ -95,3 +95,10 @@ All 6 stages of **`Marketing Pipeline`** inside Vision Control (`THRiVE Coaching
 2. **Contact Notes (`[Auto • Stage XX: ...]`):** Every stage workflow logs a timestamped Note stating whether it ran actions or skipped duplicates.
 3. **Workflow Enrolled Count & Execution Logs:** Open `Automation → Workflows → THRiVE Coaching → THRiVE — Pipeline Stages` -> click any `Stage 01–06` workflow -> **Execution Logs** to verify exact `Executed` / `Skipped` paths and email/SMS status.
 4. **Team Notification Emails:** `Proposal Sent`, `Negotiation`, `Closed`, `Stripe Payment`, and `Claim a Seat` send email alerts to all users (`Gerard Jardin <gerard@soltheory.com>` and `Steve Huff <steve@soltheory.com>`).
+
+### Per-Coupon Sponsor Tags & Custom Messaging (`SOL THRiVE — Claim a Seat & Class Onboarding`)
+Server normalization in [api/event.js](file:///Users/gerardrickjardin/Documents/Documents%20-%20Gerard%E2%80%99s%20Mac%20mini/SOL%20THRiVE/api/event.js) (`resolveCouponConfig`) canonicalizes variants (such as `ayers222`, `soullab`, `sollab`) into `Solab`, `Ayers22`, or `McBride` before forwarding to Vision Control. Inside `SOL THRiVE — Claim a Seat & Class Onboarding`, a 4-way `Check Coupon Code` branch applies distinct tags, `$0.00` sponsored Email/SMS copy, and `?funding=sponsored&coupon=<Code>` waiver links before merging (`Go to`) into the shared Tech Setup & Follow-Up trunk:
+- **`Solab` (`Steve Huff`):** Tags `coupon-solab`, `sponsor-steve-huff` + SOLab Initiatives welcome Email/SMS
+- **`Ayers22` (`Jsun`):** Tags `coupon-ayers22`, `sponsor-jsun` + Jsun Ayers22 welcome Email/SMS
+- **`McBride` (`Jason McBride`):** Tags `coupon-mcbride`, `sponsor-jason-mcbride` + Jason McBride Scholarship Email/SMS
+- **`Other Coupon`:** Tag `coupon-other` + dynamic `{{inboundWebhookRequest.coupon_code}}` Email/SMS
