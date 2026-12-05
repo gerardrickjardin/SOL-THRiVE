@@ -2,7 +2,10 @@
 
 ## 1. Vercel Production Environment Variables
 Ensure these environment variables are configured in Vercel (`sol-th-ri-ve`) for Production:
-- `VISION_CONTROL_WEBHOOK_URL` — Inbound Webhook URL from your Vision Control / GoHighLevel workflow
+- `VISION_CONTROL_WEBHOOK_URL` — Default Inbound Webhook URL from Vision Control (`Thrive Coaching Landing Page Form`)
+- `VISION_CONTROL_PAYMENT_WEBHOOK_URL` — Dedicated Inbound Webhook URL for Stripe payments (`SOL THRiVE — Stripe Payment Automation`)
+- `VISION_CONTROL_CLASS_WEBHOOK_URL` — Dedicated Inbound Webhook URL for Claim-a-Seat coupon enrollments & waivers (`SOL THRiVE — Claim a Seat & Class Onboarding`)
+- `VISION_CONTROL_LUNCH_WEBHOOK_URL` — Dedicated Inbound Webhook URL for Lunch & Learn signups (`SOL THRiVE — Lunch & Learn Automation`)
 - `VISION_CONTROL_API_KEY` — Optional Bearer auth token if your webhook validates `Authorization`
 - `STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` — Live Stripe checkout & payment webhook verification
 - `GOOGLE_SHEETS_WEBHOOK_URL` — Apps Script Web App `/exec` URL from `docs/google-sheets-apps-script.gs` to mirror registrations live into Google Sheets (`THRiVE Coaching — Registrations & Leads Tracker`)

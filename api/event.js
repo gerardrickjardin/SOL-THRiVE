@@ -3,9 +3,29 @@ const { mirrorToGoogleSheets } = require('./_sheets');
 
 // Forwards funnel events (lead, vote, booking, payment) to Vision Control and Google Sheets.
 // Vision Control's real API/webhook format isn't confirmed yet: adjust `forwardToVisionControl()` below once known.
+const VISION_CONTROL_WEBHOOK_ROUTES = [
+  {
+    match: (p) => p.type === 'payment' || p.source === 'stripe-payment',
+    envKey: 'VISION_CONTROL_PAYMENT_WEBHOOK_URL'
+  },
+  {
+    match: (p) => ['lunch_and_learn_tue_thu', 'lunch-and-learn'].includes(p.source || p.event_source),
+    envKey: 'VISION_CONTROL_LUNCH_WEBHOOK_URL'
+  },
+  {
+    match: (p) => ['coupon_sponsored_enrollment', 'thrive-waiver'].includes(p.source || p.event_source),
+    envKey: 'VISION_CONTROL_CLASS_WEBHOOK_URL'
+  }
+];
+
+function resolveVisionControlWebhookUrl(payload = {}, env = process.env) {
+  const matched = VISION_CONTROL_WEBHOOK_ROUTES.find((route) => route.match(payload));
+  const targeted = matched ? env[matched.envKey] : '';
+  return targeted || env.VISION_CONTROL_WEBHOOK_URL || '';
+}
+
 async function forwardToVisionControl(payload) {
-  const isStripePayment = payload && (payload.type === 'payment' || payload.source === 'stripe-payment');
-  const url = (isStripePayment && process.env.VISION_CONTROL_PAYMENT_WEBHOOK_URL) || process.env.VISION_CONTROL_WEBHOOK_URL;
+  const url = resolveVisionControlWebhookUrl(payload);
   if (!url) {
     console.log('[funnel-event]', JSON.stringify(payload)); // fallback: visible in Vercel logs
     return;
@@ -179,3 +199,4 @@ module.exports = async (req, res) => {
 
 module.exports.forward = forward;
 module.exports.resolveCouponConfig = resolveCouponConfig;
+module.exports.resolveVisionControlWebhookUrl = resolveVisionControlWebhookUrl;
