@@ -803,52 +803,52 @@ const initThriveUI = () => {
     });
 
     // =========================================================================
-    // CLASSES & COHORT CALENDAR ENGINE (November 2026 Cohort)
+    // CLASSES & COHORT CALENDAR ENGINE (December 2026 Cohort)
     // =========================================================================
     const COHORT_SESSIONS = [
         {
             week: 1,
             title: "Session 01: Sensing the Landscape (CYNEFIN & Friction Diagnostic)",
             description: "Live kickoff on CYNEFIN sense-making, the 167-hour bottleneck, Observer Stance, and Flow Survey triage.",
-            dtstartUtc: "20261208T000000Z", // Mon Dec 7 5:00 PM MT = Tue Dec 8 00:00 UTC
-            dtendUtc: "20261208T013000Z",
+            dtstartUtc: "20261208T010000Z", // Mon Dec 7 6:00 PM MT = Tue Dec 8 01:00 UTC
+            dtendUtc: "20261208T030000Z",
             dateDisplay: "Monday, December 7, 2026",
-            timeDisplayMt: "5:00 PM – 6:30 PM MT",
-            timeDisplayEt: "7:00 PM – 8:30 PM ET",
-            epochStart: Date.UTC(2026, 11, 8, 0, 0, 0)
+            timeDisplayMt: "6:00 PM – 8:00 PM MT",
+            timeDisplayEt: "8:00 PM – 10:00 PM ET",
+            epochStart: Date.UTC(2026, 11, 8, 1, 0, 0)
         },
         {
             week: 2,
             title: "Session 02: Activating Your Core (Strengths Intake & THRiVE Report)",
             description: "Live workshop on voice-dictated 6-pillar THRiVE Report intake across Traits, Hobbies, Relationships, Interests, Values, and Experiences.",
-            dtstartUtc: "20261215T000000Z", // Mon Dec 14 5:00 PM MT
-            dtendUtc: "20261215T013000Z",
-            dateDisplay: "Monday, December 14, 2026",
-            timeDisplayMt: "5:00 PM – 6:30 PM MT",
-            timeDisplayEt: "7:00 PM – 8:30 PM ET",
-            epochStart: Date.UTC(2026, 11, 15, 0, 0, 0)
+            dtstartUtc: "20261211T010000Z", // Thu Dec 10 6:00 PM MT
+            dtendUtc: "20261211T030000Z",
+            dateDisplay: "Thursday, December 10, 2026",
+            timeDisplayMt: "6:00 PM – 8:00 PM MT",
+            timeDisplayEt: "8:00 PM – 10:00 PM ET",
+            epochStart: Date.UTC(2026, 11, 11, 1, 0, 0)
         },
         {
             week: 3,
             title: "Session 03: Partnering with Intelligence (21 Daily Strides & G.A.P.S.)",
             description: "Turning strengths-based intake into 21 daily strides using Personos AI custom lenses and between-session Action Boards.",
-            dtstartUtc: "20261222T000000Z", // Mon Dec 21 5:00 PM MT
-            dtendUtc: "20261222T013000Z",
-            dateDisplay: "Monday, December 21, 2026",
-            timeDisplayMt: "5:00 PM – 6:30 PM MT",
-            timeDisplayEt: "7:00 PM – 8:30 PM ET",
-            epochStart: Date.UTC(2026, 11, 22, 0, 0, 0)
+            dtstartUtc: "20261215T010000Z", // Mon Dec 14 6:00 PM MT
+            dtendUtc: "20261215T030000Z",
+            dateDisplay: "Monday, December 14, 2026",
+            timeDisplayMt: "6:00 PM – 8:00 PM MT",
+            timeDisplayEt: "8:00 PM – 10:00 PM ET",
+            epochStart: Date.UTC(2026, 11, 15, 1, 0, 0)
         },
         {
             week: 4,
             title: "Session 04: Architecture of Momentum (Automated DAP Notes & HoPE Index)",
             description: "Cohort graduation: automated clinical DAP notes without losing the human touch, HoPE Index benchmarking, and $9/mo client seat rollout.",
-            dtstartUtc: "20261229T000000Z", // Mon Dec 28 5:00 PM MT
-            dtendUtc: "20261229T013000Z",
-            dateDisplay: "Monday, December 28, 2026",
-            timeDisplayMt: "5:00 PM – 6:30 PM MT",
-            timeDisplayEt: "7:00 PM – 8:30 PM ET",
-            epochStart: Date.UTC(2026, 11, 29, 0, 0, 0)
+            dtstartUtc: "20261218T010000Z", // Thu Dec 17 6:00 PM MT
+            dtendUtc: "20261218T030000Z",
+            dateDisplay: "Thursday, December 17, 2026",
+            timeDisplayMt: "6:00 PM – 8:00 PM MT",
+            timeDisplayEt: "8:00 PM – 10:00 PM ET",
+            epochStart: Date.UTC(2026, 11, 18, 1, 0, 0)
         }
     ];
 
@@ -909,10 +909,10 @@ const initThriveUI = () => {
             }
         } catch (_) { }
         return {
-            nextDateLabel: 'Thursday, December 3, 2026',
-            nextDateShort: 'Thu, Dec 3',
-            dtstartUtc: '20261203T190000Z',
-            dtendUtc: '20261203T200000Z'
+            nextDateLabel: 'Tuesday, December 8, 2026',
+            nextDateShort: 'Tue, Dec 8',
+            dtstartUtc: '20261208T190000Z',
+            dtendUtc: '20261208T200000Z'
         };
     }
 
@@ -922,18 +922,18 @@ const initThriveUI = () => {
         title: '5 to THRiVE Lunch & Learn',
         dateTimeLabel: `Tuesdays & Thursdays · 12:00 – 1:00 PM MT (Next: ${NEXT_LUNCH_AND_LEARN.nextDateLabel})`,
         timeZone: 'America/Denver',
-        meetUrl: 'https://meet.google.com/bro-rgxh-rzd',
-        dialNumber: '(US) +1 567-331-1188',
-        dialPin: '756 129 618#',
-        moreNumbersUrl: 'https://tel.meet/bro-rgxh-rzd?pin=4024608972368',
-        gcalUrl: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=5+to+THRiVE+Lunch+%26+Learn&dates=${NEXT_LUNCH_AND_LEARN.dtstartUtc}/${NEXT_LUNCH_AND_LEARN.dtendUtc}&ctz=America/Denver&recur=RRULE:FREQ=WEEKLY;BYDAY=TU,TH&details=Google+Meet+joining+info%0AVideo+call+link%3A+https%3A%2F%2Fmeet.google.com%2Fbro-rgxh-rzd%0AOr+dial%3A+(US)+%2B1+567-331-1188+PIN%3A+756+129+618%23%0AMore+phone+numbers%3A+https%3A%2F%2Ftel.meet%2Fbro-rgxh-rzd%3Fpin%3D4024608972368&location=https%3A%2F%2Fmeet.google.com%2Fbro-rgxh-rzd`,
+        meetUrl: 'https://meet.google.com/sak-qbxc-ogf',
+        dialNumber: '(US) +1 276-582-1175',
+        dialPin: '561 675 341#',
+        moreNumbersUrl: 'https://tel.meet/sak-qbxc-ogf?pin=1876783388003',
+        gcalUrl: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=5+to+THRiVE+Lunch+%26+Learn&dates=${NEXT_LUNCH_AND_LEARN.dtstartUtc}/${NEXT_LUNCH_AND_LEARN.dtendUtc}&ctz=America/Denver&recur=RRULE:FREQ=WEEKLY;BYDAY=TU,TH&details=Google+Meet+joining+info%0AVideo+call+link%3A+https%3A%2F%2Fmeet.google.com%2Fsak-qbxc-ogf%0AOr+dial%3A+(US)+%2B1+276-582-1175+PIN%3A+561+675+341%23%0AMore+phone+numbers%3A+https%3A%2F%2Ftel.meet%2Fsak-qbxc-ogf%3Fpin%3D1876783388003&location=https%3A%2F%2Fmeet.google.com%2Fsak-qbxc-ogf`,
         copyText: [
             '5 to THRiVE Lunch & Learn',
             'Time zone: America/Denver',
             'Google Meet joining info',
-            'Video call link: https://meet.google.com/bro-rgxh-rzd',
-            'Or dial: (US) +1 567-331-1188 PIN: 756 129 618#',
-            'More phone numbers: https://tel.meet/bro-rgxh-rzd?pin=4024608972368'
+            'Video call link: https://meet.google.com/sak-qbxc-ogf',
+            'Or dial: (US) +1 276-582-1175 PIN: 561 675 341#',
+            'More phone numbers: https://tel.meet/sak-qbxc-ogf?pin=1876783388003'
         ].join('\n')
     };
 
@@ -1070,20 +1070,20 @@ const initThriveUI = () => {
                     }
                     el.innerHTML = `&#128197; ${dateLabel} &bull; &#9200; ${lunchStr}`;
                 } else if (mode === 'lab') {
-                    // Mondays Dec 7-28 5:00 PM - 6:30 PM MST (00:00 - 01:30 UTC next day)
-                    let labStr = '5:00 – 6:30 PM MT (90 min)';
+                    // Mon & Thu Dec 7-17 6:00 PM - 8:00 PM MST (01:00 - 03:00 UTC next day)
+                    let labStr = '6:00 – 8:00 PM MT (120 min)';
                     if (tz === 'America/Denver') {
-                        labStr = '5:00 – 6:30 PM MT (90 min)';
+                        labStr = '6:00 – 8:00 PM MT (120 min)';
                     } else if (tz === 'America/New_York') {
-                        labStr = '7:00 – 8:30 PM ET (90 min)';
+                        labStr = '8:00 – 10:00 PM ET (120 min)';
                     } else if (tz) {
                         try {
-                            const startObj = new Date(Date.UTC(2026, 11, 8, 0, 0, 0));
-                            const endObj = new Date(Date.UTC(2026, 11, 8, 1, 30, 0));
+                            const startObj = new Date(Date.UTC(2026, 11, 8, 1, 0, 0));
+                            const endObj = new Date(Date.UTC(2026, 11, 8, 3, 0, 0));
                             const tzOpt = tz === 'local' ? undefined : tz;
                             const sFmt = new Intl.DateTimeFormat('en-US', { timeZone: tzOpt, hour: 'numeric', minute: '2-digit' }).format(startObj);
                             const eFmt = new Intl.DateTimeFormat('en-US', { timeZone: tzOpt, hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(endObj);
-                            labStr = `${sFmt} – ${eFmt} (90 min)`;
+                            labStr = `${sFmt} – ${eFmt} (120 min)`;
                         } catch (_) { }
                     }
                     el.innerHTML = `&#128197; ${dateLabel} &bull; &#9200; ${labStr}`;
@@ -1095,26 +1095,26 @@ const initThriveUI = () => {
             updatePractitionerLabTimezones(tz);
             if (!container) return;
             container.innerHTML = COHORT_SESSIONS.map(s => {
-                let timeStr = `${s.timeDisplayMt} / ${s.timeDisplayEt} (90 min)`;
+                let timeStr = `${s.timeDisplayMt} / ${s.timeDisplayEt} (120 min)`;
                 if (tz) {
                     if (tz === 'America/Denver') {
-                        timeStr = `${s.timeDisplayMt} (90 min)`;
+                        timeStr = `${s.timeDisplayMt} (120 min)`;
                     } else if (tz === 'America/New_York') {
-                        timeStr = `${s.timeDisplayEt} (90 min)`;
+                        timeStr = `${s.timeDisplayEt} (120 min)`;
                     } else {
                         try {
                             const startObj = new Date(s.epochStart);
-                            const endObj = new Date(s.epochStart + 90 * 60 * 1000);
+                            const endObj = new Date(s.epochStart + 120 * 60 * 1000);
                             const tzOpt = tz === 'local' ? undefined : tz;
                             const startFmt = new Intl.DateTimeFormat('en-US', { timeZone: tzOpt, hour: 'numeric', minute: '2-digit' }).format(startObj);
                             const endFmt = new Intl.DateTimeFormat('en-US', { timeZone: tzOpt, hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(endObj);
-                            timeStr = `${startFmt} – ${endFmt} (90 min)`;
+                            timeStr = `${startFmt} – ${endFmt} (120 min)`;
                         } catch (_) {
-                            timeStr = `${s.timeDisplayMt} / ${s.timeDisplayEt} (90 min)`;
+                            timeStr = `${s.timeDisplayMt} / ${s.timeDisplayEt} (120 min)`;
                         }
                     }
                 }
-                const gCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(s.title)}&dates=${s.dtstartUtc}/${s.dtendUtc}&details=${encodeURIComponent(s.description)}&location=${encodeURIComponent('THRiVE Coaching Live Classroom (Zoom)')}`;
+                const gCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(s.title)}&dates=${s.dtstartUtc}/${s.dtendUtc}&details=${encodeURIComponent(s.description + '\nGoogle Meet: ' + LUNCH_AND_LEARN_MEET.meetUrl + '\nDial: ' + LUNCH_AND_LEARN_MEET.dialNumber + ' PIN: ' + LUNCH_AND_LEARN_MEET.dialPin)}&location=${encodeURIComponent(LUNCH_AND_LEARN_MEET.meetUrl)}`;
 
                 return `
                     <div class="session-card">
@@ -1258,7 +1258,7 @@ const initThriveUI = () => {
     const LUNCH_AND_LEARN_SESSION = {
         week: 'lunch-learn-tue-thu',
         title: "5 to THRiVE Lunch & Learn",
-        description: "Every Tuesday & Thursday · 12:00 – 1:00pm (America/Denver)\\nGoogle Meet joining info\\nVideo call link: https://meet.google.com/bro-rgxh-rzd\\nOr dial: (US) +1 567-331-1188 PIN: 756 129 618#\\nMore phone numbers: https://tel.meet/bro-rgxh-rzd?pin=4024608972368",
+        description: "Every Tuesday & Thursday · 12:00 – 1:00pm (America/Denver)\\nGoogle Meet joining info\\nVideo call link: https://meet.google.com/sak-qbxc-ogf\\nOr dial: (US) +1 276-582-1175 PIN: 561 675 341#\\nMore phone numbers: https://tel.meet/sak-qbxc-ogf?pin=1876783388003",
         location: LUNCH_AND_LEARN_MEET.meetUrl,
         url: LUNCH_AND_LEARN_MEET.meetUrl,
         dtstartUtc: NEXT_LUNCH_AND_LEARN.dtstartUtc,
@@ -1285,30 +1285,38 @@ const initThriveUI = () => {
         {
             week: 'session1-mon',
             title: "Session 01: The 167-Hour Bottleneck & The Observer Stance (5 to THRiVE Founding Pilot)",
-            description: "CYNEFIN sense-making, SOL Theory, RellaFit, and shifting clients from the reactive character to the grounded Observer.",
-            dtstartUtc: "20261208T000000Z", // Mon Dec 7 5:00 PM MST = Tue Dec 8 00:00 UTC
-            dtendUtc: "20261208T013000Z"
+            description: "CYNEFIN sense-making, SOL Theory, RellaFit, and shifting clients from the reactive character to the grounded Observer.\\nGoogle Meet: https://meet.google.com/sak-qbxc-ogf\\nDial: (US) +1 276-582-1175 PIN: 561 675 341#",
+            location: LUNCH_AND_LEARN_MEET.meetUrl,
+            url: LUNCH_AND_LEARN_MEET.meetUrl,
+            dtstartUtc: "20261208T010000Z", // Mon Dec 7 6:00 PM MST = Tue Dec 8 01:00 UTC
+            dtendUtc: "20261208T030000Z"
         },
         {
-            week: 'session2-mon',
+            week: 'session2-thu',
             title: "Session 02: Strengths-Based Intake, THRiVE Report & Safe-Save Protocol",
-            description: "Voice-driven assessment across Traits, Hobbies, Relationships, Interests, Values, and Experiences with Enter Safe-Saves.",
-            dtstartUtc: "20261215T000000Z", // Mon Dec 14 5:00 PM MST
-            dtendUtc: "20261215T013000Z"
+            description: "Voice-driven assessment across Traits, Hobbies, Relationships, Interests, Values, and Experiences with Enter Safe-Saves.\\nGoogle Meet: https://meet.google.com/sak-qbxc-ogf\\nDial: (US) +1 276-582-1175 PIN: 561 675 341#",
+            location: LUNCH_AND_LEARN_MEET.meetUrl,
+            url: LUNCH_AND_LEARN_MEET.meetUrl,
+            dtstartUtc: "20261211T010000Z", // Thu Dec 10 6:00 PM MST
+            dtendUtc: "20261211T030000Z"
         },
         {
             week: 'session3-mon',
             title: "Session 03: 21 Daily Strides, Custom Lenses & Filling the G.A.P.S.",
-            description: "Turning strengths-based intake into 21 daily strides, custom lenses, and committed micro-actions on the Action Board.",
-            dtstartUtc: "20261222T000000Z", // Mon Dec 21 5:00 PM MST
-            dtendUtc: "20261222T013000Z"
+            description: "Turning strengths-based intake into 21 daily strides, custom lenses, and committed micro-actions on the Action Board.\\nGoogle Meet: https://meet.google.com/sak-qbxc-ogf\\nDial: (US) +1 276-582-1175 PIN: 561 675 341#",
+            location: LUNCH_AND_LEARN_MEET.meetUrl,
+            url: LUNCH_AND_LEARN_MEET.meetUrl,
+            dtstartUtc: "20261215T010000Z", // Mon Dec 14 6:00 PM MST
+            dtendUtc: "20261215T030000Z"
         },
         {
-            week: 'session4-mon',
+            week: 'session4-thu',
             title: "Session 04: Automated DAP Notes, Clinical Hand-Off & $9/Mo Seat Economics",
-            description: "Automated clinical DAP notes without losing the human touch, $9/month client seat caseload deployment, and Founding Pilot Lab certification.",
-            dtstartUtc: "20261229T000000Z", // Mon Dec 28 5:00 PM MST
-            dtendUtc: "20261229T013000Z"
+            description: "Automated clinical DAP notes without losing the human touch, $9/month client seat caseload deployment, and Founding Pilot Lab certification.\\nGoogle Meet: https://meet.google.com/sak-qbxc-ogf\\nDial: (US) +1 276-582-1175 PIN: 561 675 341#",
+            location: LUNCH_AND_LEARN_MEET.meetUrl,
+            url: LUNCH_AND_LEARN_MEET.meetUrl,
+            dtstartUtc: "20261218T010000Z", // Thu Dec 17 6:00 PM MST
+            dtendUtc: "20261218T030000Z"
         }
     ];
 

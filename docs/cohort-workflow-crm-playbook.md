@@ -50,10 +50,10 @@ Every form submission and assessment completion forwards flat top-level fields t
 
 **Welcome Email:**
 - **Subject:** `Welcome to THRiVE — Your Waiver ({{contact.waiver_ref}}) & Next Steps`
-- **Body:** Confirm `{{contact.waiver_ref}}`, include the Lunch & Learn Google Meet joining link (`https://meet.google.com/bro-rgxh-rzd`, Tuesday, Nov 24 · 12:00 – 1:00pm America/Denver, Dial `(US) +1 567-331-1188 PIN: 756 129 618#`, More numbers: `https://tel.meet/bro-rgxh-rzd?pin=4024608972368`), and link directly to Session 0 Onboarding Hub (`https://www.thrivecoaching.ai/onboarding`), Day-1 Flow Survey (`https://www.thrivecoaching.ai/survey`), 6-Pillar THRiVE Report (`https://www.thrivecoaching.ai/profile`), and Class Schedule (`https://www.thrivecoaching.ai/classes`).
+- **Body:** Confirm `{{contact.waiver_ref}}`, include the unified Google Meet joining link (`https://meet.google.com/sak-qbxc-ogf`, Lunch & Learn Tue & Thu · 12:00 – 1:00pm America/Denver & Classes Mon & Thu Dec 7–17 · 6:00 – 8:00pm America/Denver, Dial `(US) +1 276-582-1175 PIN: 561 675 341#`, More numbers: `https://tel.meet/sak-qbxc-ogf?pin=1876783388003`), and link directly to Session 0 Onboarding Hub (`https://www.thrivecoaching.ai/onboarding`), Day-1 Flow Survey (`https://www.thrivecoaching.ai/survey`), 6-Pillar THRiVE Report (`https://www.thrivecoaching.ai/profile`), and Class Schedule (`https://www.thrivecoaching.ai/classes`).
 
 **Welcome SMS:**
-> Welcome to THRiVE, {{contact.first_name}}! Your Waiver ({{contact.waiver_ref}}) is on file. Join our Lunch & Learn (Tue Nov 24, 12–1pm MT): https://meet.google.com/bro-rgxh-rzd (PIN 756 129 618#) & open Onboarding: https://www.thrivecoaching.ai/onboarding
+> Welcome to THRiVE, {{contact.first_name}}! Your Waiver ({{contact.waiver_ref}}) is on file. Join our Lunch & Learn (Tue/Thu 12–1pm MT) & Classes (Mon/Thu Dec 7–17, 6–8pm MT): https://meet.google.com/sak-qbxc-ogf (PIN 561 675 341#) & open Onboarding: https://www.thrivecoaching.ai/onboarding
 
 ### Workflow C — Session 0 Onboarding Nudge & Readiness (`T + 24 Hours`)
 1. Wait 24 hours after `waiver-signed`.
