@@ -1,7 +1,7 @@
 const { verifyRequest, validateLeadPayload } = require('./_bot-shield');
 
 // Creates a Stripe PaymentIntent. Price is fixed server-side so it can't be tampered with.
-const AMOUNT_CENTS = 100; // $1.00 Live Test Rate (restore to 50000 for $500.00 Founding Seat Rate)
+const AMOUNT_CENTS = 50000; // $500.00 Founding Seat Rate (Regular $995.00)
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });

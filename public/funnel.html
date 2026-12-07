@@ -251,14 +251,14 @@ main.funnel-main{max-width:1240px;margin:auto;padding:32px 28px 80px;width:100%}
       <div class="card">
         <h2>Order Summary</h2>
         <p class="sub">5 to THRiVE Founding Pilot Lab (Starts Mon, Dec 7, 2026)</p>
-        <div class="line"><span>4-Session Founding Pilot Lab (21-Seat Cap)</span><span><s style="color:#6B7280;font-weight:500;margin-right:6px">$995.00</s>$1.00</span></div>
+        <div class="line"><span>4-Session Founding Pilot Lab (21-Seat Cap)</span><span><s style="color:#6B7280;font-weight:500;margin-right:6px">$995.00</s>$500.00</span></div>
         <div class="line"><span>Private Squad Placement (Squad A, B, or C — 7 Seats Each)</span><span>Included</span></div>
         <div class="line"><span>Personos AI DAP Note Generator &amp; Caseload Setup</span><span>Included</span></div>
         <div class="line"><span>Session 0 Pre-Flight &amp; Weekend Tech Clinics (Dec 5–6)</span><span>Included</span></div>
         <div class="line"><span>5 to THRiVE Practitioner Certification</span><span>Included</span></div>
         <div class="line"><span>Intake Briefing</span><span id="pay-when" style="text-align:right">Included (Optional Scheduling)</span></div>
-        <div class="line" id="coupon-discount-line" style="display:none;color:#356226"><span>Sponsor Coupon (<strong id="coupon-badge-code">McBride</strong> — 100% Covered)</span><span style="color:#356226">-$1.00</span></div>
-        <div class="line total"><span>Total due (Live Test Rate)</span><span id="pay-total-amount"><s style="color:#6B7280;font-weight:500;font-size:.95rem;margin-right:8px">$995.00</s>$1.00</span></div>
+        <div class="line" id="coupon-discount-line" style="display:none;color:#356226"><span>Sponsor Coupon (<strong id="coupon-badge-code">McBride</strong> — 100% Covered)</span><span style="color:#356226">-$500.00</span></div>
+        <div class="line total"><span>Total due (Founding Rate)</span><span id="pay-total-amount"><s style="color:#6B7280;font-weight:500;font-size:.95rem;margin-right:8px">$995.00</s>$500.00</span></div>
 
         <div class="sol-story-box">
           <span class="sol-badge">The SOL THRiVE Standard</span>
@@ -299,7 +299,7 @@ main.funnel-main{max-width:1240px;margin:auto;padding:32px 28px 80px;width:100%}
           <span>I agree to the <a href="waiver.html" target="_blank" rel="noopener noreferrer">THRiVE Participation Agreement, Release &amp; Waiver</a> (non-clinical coaching scope, 50% Risk-Split / refund terms, and Squad confidentiality) and consent to cohort onboarding emails &amp; SMS reminders.</span>
         </label>
         <div class="bot-shield-slot"></div>
-        <button class="btn btn-primary btn-block" id="pay-btn" type="submit" disabled>Pay $1.00 &amp; Enroll in Founding Pilot Lab</button>
+        <button class="btn btn-primary btn-block" id="pay-btn" type="submit" disabled>Pay $500.00 &amp; Enroll in Founding Pilot Lab</button>
         <div class="err" id="pay-err" role="alert"></div>
         <p class="fine" id="stripe-fine-note">Secured by Stripe. We never see or store your card details.</p>
       </form>
@@ -441,10 +441,10 @@ main.funnel-main{max-width:1240px;margin:auto;padding:32px 28px 80px;width:100%}
       if(statusEl){statusEl.textContent='';statusEl.className='coupon-status';}
       if(applyBtn){applyBtn.textContent='Apply';applyBtn.classList.remove('is-applied');}
       if(discountLine)discountLine.style.display='none';
-      if(totalEl)totalEl.innerHTML='<s style="color:#6B7280;font-weight:500;font-size:.95rem;margin-right:8px">$995.00</s>$1.00';
+      if(totalEl)totalEl.innerHTML='<s style="color:#6B7280;font-weight:500;font-size:.95rem;margin-right:8px">$995.00</s>$500.00';
       if(payEl)payEl.style.display='block';
       if(fineEl)fineEl.textContent='Secured by Stripe. We never see or store your card details.';
-      if(payBtn){payBtn.textContent='Pay $1.00 & Enroll in Founding Pilot Lab';payBtn.disabled=!stripeReady;}
+      if(payBtn){payBtn.textContent='Pay $500.00 & Enroll in Founding Pilot Lab';payBtn.disabled=!stripeReady;}
       return false;
     }
 
@@ -461,7 +461,7 @@ main.funnel-main{max-width:1240px;margin:auto;padding:32px 28px 80px;width:100%}
       }
       if(applyBtn){applyBtn.textContent='✓ Applied';applyBtn.classList.add('is-applied');}
       if(discountLine)discountLine.style.display='flex';
-      if(totalEl)totalEl.innerHTML='<s style="color:#6B7280;font-weight:500;font-size:.95rem;margin-right:8px">$1.00</s>$0.00';
+      if(totalEl)totalEl.innerHTML='<s style="color:#6B7280;font-weight:500;font-size:.95rem;margin-right:8px">$500.00</s>$0.00';
       if(payEl)payEl.style.display='none';
       if(fineEl)fineEl.textContent=`Sponsored registration via ${coupon.code} coupon (${coupon.attribution}) — no payment card required.`;
       if(payBtn){payBtn.disabled=false;payBtn.textContent='Complete Free Sponsored Registration →';}
@@ -472,10 +472,10 @@ main.funnel-main{max-width:1240px;margin:auto;padding:32px 28px 80px;width:100%}
     state.appliedCoupon=null;
     state.appliedCouponRaw='';
     if(discountLine)discountLine.style.display='none';
-    if(totalEl)totalEl.innerHTML='<s style="color:#6B7280;font-weight:500;font-size:.95rem;margin-right:8px">$995.00</s>$1.00';
+    if(totalEl)totalEl.innerHTML='<s style="color:#6B7280;font-weight:500;font-size:.95rem;margin-right:8px">$995.00</s>$500.00';
     if(payEl)payEl.style.display='block';
     if(fineEl)fineEl.textContent='Secured by Stripe. We never see or store your card details.';
-    if(payBtn){payBtn.textContent='Pay $1.00 & Enroll in Founding Pilot Lab';payBtn.disabled=!stripeReady;}
+    if(payBtn){payBtn.textContent='Pay $500.00 & Enroll in Founding Pilot Lab';payBtn.disabled=!stripeReady;}
     if(!silent&&statusEl){statusEl.textContent='Coupon code not recognized. Please check spelling and try again.';statusEl.className='coupon-status err';}
     return false;
   }
@@ -606,7 +606,7 @@ main.funnel-main{max-width:1240px;margin:auto;padding:32px 28px 80px;width:100%}
       stripe=Stripe(cfg.publishableKey);
       elements=stripe.elements({
         mode:'payment',
-        amount:100,
+        amount:50000,
         currency:'usd',
         appearance:{theme:'stripe',variables:{colorPrimary:'#B54840',colorText:'#1F1B16',colorBackground:'#FFFDF8',fontFamily:'Inter, sans-serif',borderRadius:'12px'}}
       });
@@ -722,7 +722,7 @@ main.funnel-main{max-width:1240px;margin:auto;padding:32px 28px 80px;width:100%}
     try{
       const _shield=window.ThriveBotShield?await window.ThriveBotShield.prepareSubmission($('#pay-form')):undefined;
       const {error:submitError}=await elements.submit();
-      if(submitError){$('#pay-err').textContent=submitError.message;btn.disabled=false;btn.textContent='Pay $1.00 & Enroll in Founding Pilot Lab';window.ThriveBotShield?.resetForm($('#pay-form'));return}
+      if(submitError){$('#pay-err').textContent=submitError.message;btn.disabled=false;btn.textContent='Pay $500.00 & Enroll in Founding Pilot Lab';window.ThriveBotShield?.resetForm($('#pay-form'));return}
       const r=await fetch('/api/create-payment-intent',{
         method:'POST',
         headers:{'Content-Type':'application/json'},
@@ -741,7 +741,7 @@ main.funnel-main{max-width:1240px;margin:auto;padding:32px 28px 80px;width:100%}
         redirect:'if_required',
         confirmParams:{return_url:location.origin+location.pathname,receipt_email:state.lead.em}
       });
-      if(error){$('#pay-err').textContent=error.message;btn.disabled=false;btn.textContent='Pay $1.00 & Enroll in Founding Pilot Lab';window.ThriveBotShield?.resetForm($('#pay-form'));return}
+      if(error){$('#pay-err').textContent=error.message;btn.disabled=false;btn.textContent='Pay $500.00 & Enroll in Founding Pilot Lab';window.ThriveBotShield?.resetForm($('#pay-form'));return}
       persistEnrollmentPrefill({waiverAccepted:true,smsConsent:true,paid:true});
       track('checkout_complete',{direct:true});
       window.ThriveBotShield?.resetForm($('#pay-form'));
@@ -751,7 +751,7 @@ main.funnel-main{max-width:1240px;margin:auto;padding:32px 28px 80px;width:100%}
       window.scrollTo({top:0,behavior:'smooth'});
     }catch(ex){
       $('#pay-err').textContent=ex.message||'Payment processing failed.';
-      btn.disabled=false;btn.textContent='Pay $1.00 & Enroll in Founding Pilot Lab';
+      btn.disabled=false;btn.textContent='Pay $500.00 & Enroll in Founding Pilot Lab';
       window.ThriveBotShield?.resetForm($('#pay-form'));
     }
   });
