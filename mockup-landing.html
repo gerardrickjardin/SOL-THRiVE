@@ -931,11 +931,11 @@
           <circle cx="45" cy="45" r="32" />
           <path d="M30 46l11 11 20-24" stroke="#5B8A49" stroke-width="4" />
         </svg>
-        <h2>You’re enrolled in the<br>Founding Pilot Lab!</h2>
+        <h2>Seat Reserved &mdash;<br>Complete Your Waiver Next</h2>
         <p id="ok-msg"></p>
         <div class="lunch-meet-card" id="success-lunch-meet">
           <div class="lunch-meet-head">
-            <span class="lunch-meet-badge">Join the Lunch &amp; Learn Briefing</span>
+            <span class="lunch-meet-badge">5 to THRiVE Live Classroom</span>
             <span class="lunch-meet-tz">America/Denver (MT)</span>
           </div>
           <h3 class="lunch-meet-title">5 to THRiVE Coaching Classes</h3>
@@ -959,8 +959,8 @@
           </div>
         </div>
         <div class="success-actions">
-          <a class="btn btn-primary" id="success-waiver-link" href="waiver.html?funding=direct&amp;paid=1">Step 1: Complete E-Signature Waiver (Pre-Filled) &rarr;</a>
-          <a class="btn-outline-funnel" href="onboarding.html">Skip to Session 0 Pre-Flight Hub &rarr;</a>
+          <a class="btn btn-primary" id="success-waiver-link" href="waiver.html?funding=direct&amp;paid=1">Step 1: Complete E-Signature Waiver to Confirm &rarr;</a>
+          <a class="btn-outline-funnel" href="onboarding.html">Session 0 Pre-Flight Hub (Waiver Required First) &rarr;</a>
         </div>
       </div>
     </section>
@@ -1335,7 +1335,7 @@
             window.ThriveBotShield?.resetForm($('#pay-form'));
             if ($('#success-waiver-link')) $('#success-waiver-link').href = buildWaiverPrefillUrl();
             $('#pay-grid').style.display = 'none'; $('#success').style.display = 'block'; $('#success').classList.add('col-swap');
-            $('#ok-msg').textContent = `Coupon "${coupon.code}" applied ($0.00 due, ${coupon.attribution}) — registration complete for ${state.lead.em}! Next step: complete your pre-filled e-signature waiver, then launch your Session 0 Pre-Flight Hub.`;
+            $('#ok-msg').textContent = `Coupon "${coupon.code}" applied ($0.00 due, ${coupon.attribution}) for ${state.lead.em}. Your seat is reserved — complete Step 1 (E-Signature Waiver) now to confirm your enrollment and receive your confirmation email.`;
             window.scrollTo({ top: 0, behavior: 'smooth' });
           } catch (ex) {
             $('#pay-err').textContent = ex.message || 'Registration could not be completed.';
@@ -1374,7 +1374,7 @@
           window.ThriveBotShield?.resetForm($('#pay-form'));
           if ($('#success-waiver-link')) $('#success-waiver-link').href = buildWaiverPrefillUrl();
           $('#pay-grid').style.display = 'none'; $('#success').style.display = 'block'; $('#success').classList.add('col-swap');
-          $('#ok-msg').textContent = 'A confirmation is on its way to ' + state.lead.em + '. Complete your pre-filled e-signature waiver next, then launch your Session 0 Pre-Flight Hub.';
+          $('#ok-msg').textContent = 'Payment received for ' + state.lead.em + '. Your seat is reserved — complete Step 1 (E-Signature Waiver) now to confirm your enrollment and receive your confirmation email.';
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } catch (ex) {
           $('#pay-err').textContent = ex.message || 'Payment processing failed.';
@@ -1428,7 +1428,7 @@
       if (qs.get('redirect_status') === 'succeeded') {
         if ($('#success-waiver-link')) $('#success-waiver-link').href = buildWaiverPrefillUrl();
         $('#pay-grid').style.display = 'none'; $('#success').style.display = 'block';
-        $('#ok-msg').textContent = 'Your payment succeeded! Next step: complete your pre-filled e-signature waiver, then launch your Session 0 Pre-Flight Hub.';
+        $('#ok-msg').textContent = 'Your payment was received! Complete Step 1 (E-Signature Waiver) now to confirm your enrollment and receive your confirmation email.';
       } else {
         showView(reqView);
         if (document.readyState === 'complete' || typeof window.addEventListener !== 'function') { initStripe() } else { window.addEventListener('load', initStripe) }

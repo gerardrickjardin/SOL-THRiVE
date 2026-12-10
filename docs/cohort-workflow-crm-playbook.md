@@ -36,16 +36,17 @@ Every form submission and assessment completion forwards flat top-level fields t
 
 ## 4. CRM Workflow Automation Sequence
 
-### Workflow A — Stripe Payment Confirmed (`event_source == "stripe-payment"`)
-1. Create/Update Contact + Tag `paid-direct` (`$500` Opportunity in **Seat Reserved / Paid**).
-2. Send Payment Receipt Email + SMS linking straight to `/waiver` pre-filled (`https://www.thrivecoaching.ai/waiver?funding=direct&paid=1`).
+### Workflow A — Stripe Payment & Coupon Reservation (Pre-Waiver Seat Hold)
+1. **Stripe Paid (`SOL THRiVE — Stripe Payment Automation`, `event_source == "stripe-payment"`):** Create/Update Contact + Tags (`stripe-paid`, `founding-pilot-lab`, `direct-self-pay`, `waiver-pending`), immediately create/update **`$500` Opportunity in `Marketing Pipeline → New Lead` (`won`)**, log Note (`Waiver Pending`), and send internal Team Notification only (`NO customer confirmation Email/SMS yet`).
+2. **Coupon / Sponsored (`SOL THRiVE — Claim a Seat & Class Onboarding`, `event_source == "coupon_sponsored_enrollment"`):** Create/Update Contact + Tags (`founding-pilot-lab`, `coupon-enrolled`, `sponsored-seat`, `waiver-pending`, + sponsor tag), immediately create/update **`$0` Opportunity in `Marketing Pipeline → New Lead` (`won`)**, log Note (`Waiver Pending`), and send internal Team Notification only (`NO customer confirmation Email/SMS yet`).
+3. If `waiver-signed` is still missing after 1 day, send a non-confirmation reminder asking the registrant to complete `/waiver` to confirm their seat and receive confirmation details.
 
-### Workflow B — Waiver Signed (`event_source == "thrive-waiver"`)
+### Workflow B — Waiver Signed Confirmation (`SOL THRiVE — Claim a Seat & Class Onboarding`, `event_source == "thrive-waiver"`)
 1. Filter: `event_source` = `thrive-waiver` AND `waiver_signed` = `true`.
 2. Create/Update Contact, map `waiver_ref`, `signed_date`, `funding_source`, `agreement_version`, and `signature_data_url`.
-3. Add tags: `waiver-signed` + `self-pay` (if `Direct Self-Pay`) or `sponsored-seat`.
-4. Move/Create Opportunity -> **Waiver Signed — Onboarding Ready**.
-5. Wait 1 minute -> Send **Welcome Email** & **Welcome SMS**:
+3. Add tags: `waiver-signed`, `founding-pilot-lab` + remove `waiver-pending`.
+4. Ensure an Opportunity exists in **`Marketing Pipeline → New Lead` (`won`)** (creates one for direct `/waiver` signers without overwriting existing enrollment Opportunities).
+5. Send the **Sponsor-Specific / Payment Confirmation Email & SMS** (including `{{contact.waiver_ref}}`, unified Google Meet `https://meet.google.com/sak-qbxc-ogf`, Mon & Thu `6:00–8:00 PM MT`, Personos signup `https://personos.app/signup`, and Onboarding Hub `/onboarding`), notify the team internally, then wait 5 minutes and send **Class Schedule & Technical Setup Info** (`Email 2`):
 
 **Welcome Email:**
 - **Subject:** `Welcome to THRiVE — Your Waiver ({{contact.waiver_ref}}) & Next Steps`
@@ -79,25 +80,20 @@ At Day 21: celebrate completion, collect case-study / testimonial reflection, tr
 ---
 
 ## 6. Live `Marketing Pipeline` Orchestration & Audit Tracking (`THRiVE — Pipeline Stages`)
-All 6 stages of **`Marketing Pipeline`** inside Vision Control (`THRiVE Coaching` / `EHEixVpvUrCKaoVtBXxG`, folder `THRiVE — Pipeline Stages`) run dedicated, **Published** automations triggered by `Pipeline Stage Changed`, with every outgoing email sent as **`THRiVE Coaching <team@thrivecoaching.ai>`**:
+**`Marketing Pipeline`** inside Vision Control (`THRiVE Coaching` / `EHEixVpvUrCKaoVtBXxG`, pipeline `4ohJRolSHRsSK4tEJ9S3`) is consolidated into a **single stage: `New Lead`** (stages `Contacted`, `Qualified`, `Proposal Sent`, `Negotiation`, and `Closed`, along with workflows `Stage 02`–`Stage 06`, have been removed). Outgoing emails use **`THRiVE Coaching <team@thrivecoaching.ai>`**:
 
 | Pipeline Stage | Entry Workflow(s) | Stage Workflow (`THRiVE — Pipeline Stages`) | Audit Tag & Duplicate Guard | Actions When Entering Stage |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. `New Lead`** | `Thrive Coaching Landing Page Form` | `Stage 01 — New Lead` | `stage-new-lead` (skips intro email if `thrive coaching landing` tag exists) | Welcome Email (`team@thrivecoaching.ai`) + 1-day Task for manual entries + Note |
-| **2. `Contacted`** | Manual move / outreach | `Stage 02 — Contacted` | `stage-contacted` | Outreach Next Steps Email (`/classes`, `/profile`) + 2-day follow-up Task + Note |
-| **3. `Qualified`** | Manual move / qualified intake | `Stage 03 — Qualified` | `stage-qualified` | 5 to THRiVE Coaching Classes invite Email + SMS (`https://meet.google.com/sak-qbxc-ogf`, Mon & Thu Dec 7–17 · 6–8pm MT) + Note |
-| **4. `Proposal Sent`** | Manual move / proposal | `Stage 04 — Proposal Sent` | `stage-proposal-sent` (2-day nudge skips if `stripe-paid` or `coupon-enrolled`) | Seat Link Email (`/funnel`), SMS (if Phone), Team Email Alert, 2-day Follow-Up |
-| **5. `Negotiation`** | Manual move / sponsorship | `Stage 05 — Negotiation` | `stage-negotiation` | Team Priority Email Alert, 1-day Task, Sponsorship/Billing Check-In Email |
-| **6. `Closed` (`Won`)** | `SOL THRiVE — Stripe Payment Automation` & `Claim a Seat & Class Onboarding` | `Stage 06 — Closed (Won)` | `stage-closed-won` (`onboarding-orchestrated` if `stripe-paid` or `coupon-enrolled`; else `manual-close-onboarded`) | Skips duplicates for web checkout/coupons; sends full Onboarding + SMS + 5-min Tech Setup + Team Alert for manual closes |
+| **`New Lead`** *(only stage)* | `Thrive Coaching Landing Page Form`, `SOL THRiVE — Stripe Payment Automation`, `SOL THRiVE — Claim a Seat & Class Onboarding`, `Waiver Signed` | `Stage 01 — New Lead` | Skips intro email & task if contact has `thrive coaching landing`, `founding-pilot-lab`, `coupon-enrolled`, `stripe-paid`, `waiver-pending`, `waiver-signed`, or `stage-new-lead` | Sends generic Welcome Email (`team@thrivecoaching.ai`) + 1-day Task + tags `stage-new-lead` for manual entries only (pre-waiver/enrolled registrants never receive early emails) |
 
 ### How to Tell Which Automation Worked at Any Level
-1. **Contact Tags (`stage-*`):** Check a Contact or Opportunity card for `stage-new-lead`, `stage-contacted`, `stage-qualified`, `stage-proposal-sent`, `stage-negotiation`, `stage-closed-won`, plus `onboarding-orchestrated` or `manual-close-onboarded`.
-2. **Contact Notes (`[Auto • Stage XX: ...]`):** Every stage workflow logs a timestamped Note stating whether it ran actions or skipped duplicates.
-3. **Workflow Enrolled Count & Execution Logs:** Open `Automation → Workflows → THRiVE Coaching → THRiVE — Pipeline Stages` -> click any `Stage 01–06` workflow -> **Execution Logs** to verify exact `Executed` / `Skipped` paths and email/SMS status.
-4. **Team Notification Emails:** `Proposal Sent`, `Negotiation`, `Closed`, `Stripe Payment`, and `Claim a Seat` send email alerts to all users (`Gerard Jardin <gerard@soltheory.com>` and `Steve Huff <steve@soltheory.com>`).
+1. **Contact Tags (`stage-*` / enrollment):** Check a Contact or Opportunity card for `founding-pilot-lab`, `coupon-enrolled`, `stripe-paid`, `waiver-pending`, `waiver-signed`, or `stage-new-lead`.
+2. **Contact Notes:** Workflows log timestamped Notes (`Sponsored Class Registration (Waiver Pending)...`, `Stripe Payment Recorded — Waiver Pending...`, `Waiver Signed (Ref: ...)`, or `[Auto • Stage 01: New Lead]`).
+3. **Workflow Enrolled Count & Execution Logs:** Open `Automation → Workflows → THRiVE Coaching` -> click `Claim a Seat & Class Onboarding`, `Stripe Payment Automation`, `Thrive Coaching Landing Page Form`, or `Stage 01 — New Lead` -> **Execution Logs** to verify exact `Executed` / `Skipped` paths and email status.
+4. **Team Notification Emails:** `Stripe Payment`, `Claim a Seat`, and `Waiver Signed` send internal email alerts to all users (`Gerard Jardin <gerard@soltheory.com>` and `Steve Huff <steve@soltheory.com>`).
 
-### Per-Coupon Sponsor Tags & Custom Messaging (`SOL THRiVE — Claim a Seat & Class Onboarding`)
-Server normalization in [api/event.js](file:///Users/gerardrickjardin/Documents/Documents%20-%20Gerard%E2%80%99s%20Mac%20mini/SOL%20THRiVE/api/event.js) (`resolveCouponConfig`) canonicalizes variants (such as `ayers222`, `soullab`, `sollab`) into `Solab`, `Ayers22`, or `McBride` before forwarding to Vision Control. Inside `SOL THRiVE — Claim a Seat & Class Onboarding`, a 4-way `Check Coupon Code` branch applies distinct tags, `$0.00` sponsored Email/SMS copy, and `?funding=sponsored&coupon=<Code>` waiver links before merging (`Go to`) into the shared Tech Setup & Follow-Up trunk:
+### Per-Coupon Sponsor Tags & Post-Waiver Confirmation (`SOL THRiVE — Claim a Seat & Class Onboarding`)
+Server normalization in [api/event.js](file:///Users/gerardrickjardin/Documents/Documents%20-%20Gerard%E2%80%99s%20Mac%20mini/SOL%20THRiVE/api/event.js) (`resolveCouponConfig`) canonicalizes variants (such as `ayers222`, `soullab`, `sollab`) into `Solab`, `Ayers22`, or `McBride` before forwarding to Vision Control. Inside `SOL THRiVE — Claim a Seat & Class Onboarding`, initial coupon enrollment (`coupon_sponsored_enrollment`) creates the `Marketing Pipeline → New Lead (won)` Opportunity, tags `waiver-pending` + sponsor tags (`coupon-solab`/`sponsor-steve-huff`, `coupon-ayers22`/`sponsor-jsun`, `coupon-mcbride`/`sponsor-jason-mcbride`, `coupon-other`), and notifies the team internally without sending any confirmation message yet. Once `thrive-waiver` arrives, the `Waiver Signed` branch removes `waiver-pending`, ensures the Opportunity exists in `New Lead (won)`, sends the matching Sponsor/Paid/Waiver confirmation Email & SMS, notifies the team, and sends the 5-minute Tech Setup email (`Email 2`):
 - **`Solab` (`Steve Huff`):** Tags `coupon-solab`, `sponsor-steve-huff` + SOLab Initiatives welcome Email/SMS
 - **`Ayers22` (`Jsun`):** Tags `coupon-ayers22`, `sponsor-jsun` + Jsun Ayers22 welcome Email/SMS
 - **`McBride` (`Jason McBride`):** Tags `coupon-mcbride`, `sponsor-jason-mcbride` + Jason McBride Scholarship Email/SMS
